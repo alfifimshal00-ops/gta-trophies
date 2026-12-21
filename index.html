@@ -7,877 +7,180 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Cairo', 'Inter', 'sans-serif'],
-            en: ['Inter', 'sans-serif'],
-          },
-          colors: {
-            psBg: '#0b0c10',
-            psCard: '#151820',
-            psCardHover: '#1c202b',
-            psBorder: '#272c3a',
-          },
-        },
-      },
+            sans: ['Cairo', 'sans-serif']
+          }
+        }
+      }
     };
   </script>
   <style>
-    :root {
-      --accent: #22c55e;
-      --accent-soft: rgba(34, 197, 94, 0.14);
-      --accent-border: rgba(34, 197, 94, 0.45);
-    }
-
-    body {
-      background-color: #0b0c10;
-      color: #f4f4f5;
-      font-family: 'Cairo', 'Inter', sans-serif;
-      overflow-x: hidden;
-    }
-
-    .ps-banner {
-      background: linear-gradient(90deg, rgba(20, 23, 31, 0.98) 0%, rgba(32, 36, 48, 0.95) 55%, rgba(17, 19, 26, 0.98) 100%);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 24px -14px rgba(0, 0, 0, 0.85);
-    }
-
-    .game-emblem {
-      background: linear-gradient(145deg, #252934 0%, #101217 100%);
-      border: 1px solid var(--accent-border);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 18px -6px var(--accent);
-    }
-
-    .accent-bar {
-      background: linear-gradient(90deg, #94a3b8 0%, var(--accent) 60%, #ffffff 100%);
-    }
-
-    .accent-active {
-      background-color: var(--accent) !important;
-      border-color: var(--accent) !important;
-      color: #090a0d !important;
-    }
-
-    .trophy-check:checked {
-      background-color: var(--accent);
-      border-color: var(--accent);
-    }
-
-    #game-drawer {
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
-    }
-
-    @keyframes modalFadeIn {
-      from { opacity: 0; transform: translateY(12px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .modal-in {
-      animation: modalFadeIn 0.18s ease-out forwards;
-    }
-
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: #0b0c10; }
-    ::-webkit-scrollbar-thumb { background: #2a2f3d; border-radius: 9999px; }
+    body { font-family: 'Cairo', sans-serif; }
   </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-white selection:text-black">
-  <!-- Drawer Backdrop & Side Menu -->
-  <div id="drawer-backdrop" class="fixed inset-0 z-40 hidden bg-black/75 backdrop-blur-sm"></div>
-  <aside
-    id="game-drawer"
-    class="fixed right-0 top-0 z-50 flex h-full w-80 max-w-[88vw] translate-x-full flex-col border-l border-psBorder bg-[#11141c] opacity-0 shadow-2xl"
-    aria-label="قائمة الألعاب"
-  >
-    <div class="flex items-center justify-between border-b border-psBorder px-5 py-4">
-      <div>
-        <h2 class="text-base font-extrabold text-white">اختر اللعبة</h2>
-        <p class="text-[11px] text-zinc-400">التبديل بين أجزاء سلسلة GTA</p>
-      </div>
-      <button
-        id="close-drawer-btn"
-        type="button"
-        class="rounded-lg border border-psBorder bg-psCard p-2 text-zinc-400 transition hover:border-white/30 hover:text-white"
-        aria-label="إغلاق القائمة"
-      >
-        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M18 6 6 18M6 6l12 12" />
-        </svg>
-      </button>
-    </div>
-    <div id="drawer-games-list" class="flex-1 space-y-5 overflow-y-auto p-4"></div>
-    <div class="border-t border-psBorder p-4 text-[11px] text-zinc-400">
-      يتم حفظ تقدم كل لعبة تلقائياً في المتصفح.
-    </div>
-  </aside>
-
-  <!-- Sticky Header -->
-  <header class="sticky top-0 z-30 border-b border-psBorder/90 bg-psBg/95 backdrop-blur-md">
-    <div class="mx-auto max-w-5xl px-4 py-3.5 sm:px-6">
-      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div class="flex items-center gap-3 min-w-0">
-          <button
-            id="open-drawer-btn"
-            type="button"
-            class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-psBorder bg-psCard text-white transition hover:border-white/35 hover:bg-psCardHover"
-            aria-label="فتح قائمة الألعاب"
-            title="تبديل اللعبة"
-          >
-            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-              <path d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-          </button>
-
-          <div class="game-emblem flex h-12 w-14 shrink-0 items-center justify-center rounded-xl">
-            <span id="header-emblem" class="font-en text-lg font-black text-white">SA</span>
-          </div>
-
-          <div class="min-w-0">
-            <div class="flex flex-wrap items-center gap-2">
-              <h1 id="header-title" class="truncate text-base font-extrabold text-white sm:text-xl">GTA: San Andreas (Definitive)</h1>
-              <span id="header-badge" class="rounded-md border border-white/15 bg-white/5 px-2 py-0.5 text-[10px] font-bold text-zinc-300">الثلاثية المحسنة</span>
-            </div>
-            <p class="truncate text-xs text-zinc-400">اضغط على صورة أو بطاقة التروفي لعرض الشرح وطريقة عمله بأفضل طريقة</p>
-          </div>
-        </div>
-
-        <div class="flex items-center justify-between gap-2.5 sm:justify-end">
-          <div class="flex items-center gap-2 rounded-xl border border-psBorder bg-psCard px-3 py-1.5 text-xs">
-            <span class="text-zinc-400">المكتمل:</span>
-            <span id="stats-count" class="font-en font-bold text-white">0 / 0</span>
-            <span id="stats-percent" class="rounded bg-white/10 px-1.5 py-0.5 font-en font-semibold text-zinc-200">0%</span>
-          </div>
-          <button
-            id="reset-btn"
-            type="button"
-            class="rounded-xl border border-psBorder bg-psCard px-3 py-1.5 text-xs font-semibold text-zinc-300 transition hover:border-red-500/50 hover:bg-red-500/10 hover:text-red-300"
-          >
-            تصفير
-          </button>
-        </div>
-      </div>
-
-      <div class="mt-3 h-2 w-full overflow-hidden rounded-full bg-zinc-800/90">
-        <div id="progress-bar" class="accent-bar h-full w-0 rounded-full transition-all duration-300"></div>
-      </div>
-    </div>
-  </header>
-
-  <!-- Main Content -->
-  <main class="mx-auto max-w-5xl px-4 py-6 sm:px-6">
-    <!-- Game Notice -->
-    <div id="game-notice" class="mb-4 rounded-xl border px-4 py-3 text-xs leading-relaxed text-zinc-100"></div>
-
-    <!-- Platinum Estimated Hours Card (Placed below notice, above search) -->
-    <section
-      class="ps-banner mb-5 flex flex-col gap-3 rounded-2xl border border-psBorder px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between"
-      aria-label="الوقت المتوقع للبلاتينيوم"
-    >
-      <div class="flex items-center gap-3.5">
-        <div class="game-emblem flex h-12 w-12 shrink-0 items-center justify-center rounded-xl" aria-hidden="true">
-          <svg class="h-6 w-6 text-sky-300" viewBox="0 0 24 24" fill="none">
-            <path d="M7 4h10v3a5 5 0 0 1-10 0V4Z" fill="currentColor" fill-opacity="0.92" />
-            <path d="M7 6H4.5A1.5 1.5 0 0 0 3 7.5v.5A4 4 0 0 0 7 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-            <path d="M17 6h2.5A1.5 1.5 0 0 1 21 7.5v.5a4 4 0 0 1-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-            <path d="M12 12v4m-4 4h8l-1-4H9l-1 4Z" fill="currentColor" fill-opacity="0.85" />
-          </svg>
-        </div>
+<body class="bg-zinc-950 text-zinc-100 min-h-screen">
+  <header class="sticky top-0 z-30 bg-zinc-950/90 backdrop-blur border-b border-zinc-800">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div id="gameBadge" class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-extrabold flex items-center justify-center">SA</div>
         <div>
-          <div class="flex flex-wrap items-center gap-2">
-            <h2 class="text-sm font-extrabold text-white">الوقت المتوقع للبلاتينيوم</h2>
-            <span id="platinum-difficulty" class="rounded-md border border-white/15 bg-white/5 px-2 py-0.5 text-[10px] font-bold text-zinc-200"></span>
-          </div>
-          <p id="platinum-note" class="mt-0.5 text-xs text-zinc-400"></p>
+          <h1 id="gameTitle" class="text-lg font-extrabold leading-tight">GTA: San Andreas (Definitive)</h1>
+          <p class="text-xs text-zinc-400">اضغط على بطاقة التروفي لعرض الشرح — الحفظ تلقائي</p>
         </div>
       </div>
-      <div class="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-black/35 px-3.5 py-2 sm:justify-end">
-        <span class="text-[11px] text-zinc-400">التقدير:</span>
-        <span id="platinum-hours" class="font-en text-sm font-extrabold text-white sm:text-base"></span>
-      </div>
-    </section>
 
-    <!-- Search & Filters -->
-    <section class="mb-6 space-y-3">
-      <div class="relative">
-        <svg class="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="11" cy="11" r="8" />
-          <path d="m21 21-4.3-4.3" />
-        </svg>
-        <input
-          id="search-input"
-          type="text"
-          placeholder="ابحث باسم التروفي (عربي أو إنجليزي) أو الوصف..."
-          class="w-full rounded-xl border border-psBorder bg-psCard py-2.5 pl-4 pr-10 text-sm text-white placeholder-zinc-500 outline-none transition focus:border-white/35 focus:bg-psCardHover"
-        />
-      </div>
-
-      <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <div id="grade-filter-bar" class="flex flex-wrap gap-1.5">
-          <button data-grade="all" class="grade-btn accent-active rounded-lg border border-psBorder bg-psCard px-3 py-1.5 text-xs font-bold text-zinc-300 transition">الكل</button>
-          <button data-grade="platinum" class="grade-btn rounded-lg border border-psBorder bg-psCard px-3 py-1.5 text-xs font-semibold text-zinc-300 transition hover:text-white">بلاتينيوم</button>
-          <button data-grade="gold" class="grade-btn rounded-lg border border-psBorder bg-psCard px-3 py-1.5 text-xs font-semibold text-zinc-300 transition hover:text-white">ذهبي</button>
-          <button data-grade="silver" class="grade-btn rounded-lg border border-psBorder bg-psCard px-3 py-1.5 text-xs font-semibold text-zinc-300 transition hover:text-white">فضي</button>
-          <button data-grade="bronze" class="grade-btn rounded-lg border border-psBorder bg-psCard px-3 py-1.5 text-xs font-semibold text-zinc-300 transition hover:text-white">برونزي</button>
+      <div class="flex items-center gap-2 flex-wrap">
+        <div class="px-3 py-1.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-bold">
+          المكتمل: <span id="progressText" class="text-emerald-400">0 / 0 (0%)</span>
         </div>
-
-        <div id="status-filter-bar" class="flex flex-wrap gap-1.5">
-          <button data-status="all" class="status-btn accent-active rounded-lg border border-psBorder bg-psCard px-2.5 py-1.5 text-[11px] font-bold text-zinc-300 transition">الكل</button>
-          <button data-status="missable" class="status-btn rounded-lg border border-psBorder bg-psCard px-2.5 py-1.5 text-[11px] font-semibold text-amber-200 transition hover:border-amber-400/50">قابل للفقد</button>
-          <button data-status="non-missable" class="status-btn rounded-lg border border-psBorder bg-psCard px-2.5 py-1.5 text-[11px] font-semibold text-emerald-200 transition hover:border-emerald-400/50">غير قابل للفقد</button>
-          <button data-status="done" class="status-btn rounded-lg border border-psBorder bg-psCard px-2.5 py-1.5 text-[11px] font-semibold text-zinc-300 transition hover:border-white/30">مكتمل</button>
-          <button data-status="todo" class="status-btn rounded-lg border border-psBorder bg-psCard px-2.5 py-1.5 text-[11px] font-semibold text-zinc-300 transition hover:border-white/30">غير مكتمل</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Trophy List -->
-    <section id="trophy-list" class="space-y-3" aria-label="قائمة التروفيات"></section>
-
-    <div id="empty-state" class="hidden rounded-2xl border border-dashed border-psBorder bg-psCard/60 px-6 py-12 text-center">
-      <p class="text-base font-bold text-zinc-200">لا توجد تروفيات مطابقة للبحث أو الفلتر</p>
-      <p class="mt-1 text-xs text-zinc-400">جرّب تغيير كلمة البحث أو اختيار «الكل».</p>
-    </div>
-  </main>
-
-  <!-- Trophy Detail Modal -->
-  <div
-    id="trophy-modal"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="modal-title"
-  >
-    <div class="modal-in relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-white/15 bg-[#14171f] shadow-2xl">
-      <div class="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-psBorder bg-[#14171f]/95 p-5 backdrop-blur">
-        <div class="flex items-center gap-4 min-w-0">
-          <div id="modal-icon-box" class="shrink-0"></div>
-          <div class="min-w-0">
-            <div class="flex flex-wrap items-center gap-2">
-              <h2 id="modal-title" class="font-en text-lg font-extrabold text-white sm:text-xl"></h2>
-              <span id="modal-grade-badge" class="rounded-md px-2 py-0.5 text-[11px] font-bold"></span>
-              <span id="modal-missable-badge" class="rounded-md px-2 py-0.5 text-[11px] font-bold"></span>
-            </div>
-            <p id="modal-subtitle" class="mt-1 text-xs text-zinc-400"></p>
-          </div>
-        </div>
-        <button
-          id="close-modal-btn"
-          type="button"
-          class="rounded-lg border border-psBorder bg-psCard p-2 text-zinc-400 transition hover:border-white/30 hover:text-white"
-          aria-label="إغلاق"
-        >
-          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M18 6 6 18M6 6l12 12" />
-          </svg>
+        <button id="resetGameBtn" class="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-red-950/60 border border-zinc-800 hover:border-red-700 text-xs font-bold text-zinc-300 hover:text-red-200 transition">
+          تصفير اللعبة
         </button>
       </div>
+    </div>
 
-      <div class="space-y-4 p-5 sm:p-6">
-        <div class="rounded-xl border border-psBorder bg-psCard p-4">
-          <h3 class="mb-2 text-sm font-extrabold text-white">شرح التروفي</h3>
-          <p id="modal-summary" class="text-sm leading-relaxed text-zinc-200"></p>
+    <div class="max-w-6xl mx-auto px-4 pb-3 flex gap-2 overflow-x-auto" id="gameTabs"></div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-6 space-y-5">
+    <section class="rounded-2xl bg-zinc-900/70 border border-zinc-800 p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30" id="trophyCountPill">0 تروفي</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30" id="missableCountPill">0 قابل للفقد</span>
         </div>
+        <p id="gameNote" class="text-xs text-zinc-400"></p>
+      </div>
+      <div class="text-xs text-zinc-300 bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2">
+        الوقت التقديري: <strong id="estTime" class="text-emerald-400">-</strong>
+      </div>
+    </section>
 
-        <div class="rounded-xl border border-psBorder bg-psCard p-4">
-          <h3 class="mb-3 text-sm font-extrabold text-white">طريقة عمله بأفضل طريقة</h3>
-          <ol id="modal-steps" class="list-decimal space-y-2 pr-5 text-sm leading-relaxed text-zinc-300"></ol>
+    <section class="grid grid-cols-1 md:grid-cols-12 gap-3">
+      <input id="searchInput" type="search" placeholder="ابحث باسم التروفي (عربي أو إنجليزي) أو الوصف..."
+        class="md:col-span-6 rounded-xl bg-zinc-900 border border-zinc-800 px-4 py-2.5 text-sm outline-none focus:border-emerald-500" />
+
+      <select id="typeFilter" class="md:col-span-3 rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2.5 text-sm outline-none focus:border-emerald-500">
+        <option value="all">كل الأنواع</option>
+        <option value="platinum">بلاتينيوم</option>
+        <option value="gold">ذهبي</option>
+        <option value="silver">فضي</option>
+        <option value="bronze">برونزي</option>
+      </select>
+
+      <select id="statusFilter" class="md:col-span-3 rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2.5 text-sm outline-none focus:border-emerald-500">
+        <option value="all">الكل</option>
+        <option value="missable">قابل للفقد فقط</option>
+        <option value="non-missable">غير قابل للفقد</option>
+        <option value="done">مكتمل</option>
+        <option value="todo">غير مكتمل</option>
+      </select>
+    </section>
+
+    <section id="trophyList" class="space-y-3"></section>
+  </main>
+
+  <!-- Modal -->
+  <div id="modalBackdrop" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm items-center justify-center p-4">
+    <div class="bg-zinc-900 border border-zinc-700 rounded-2xl max-w-lg w-full p-5 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <div id="modalMeta" class="flex items-center gap-2 mb-1"></div>
+          <h2 id="modalTitle" class="text-lg font-extrabold"></h2>
         </div>
-
-        <div id="modal-tip-box" class="rounded-xl border border-amber-400/25 bg-amber-500/10 p-4 text-xs leading-relaxed text-amber-200"></div>
-
-        <div class="flex flex-wrap items-center justify-between gap-3 border-t border-psBorder pt-4">
-          <label class="flex cursor-pointer items-center gap-2.5 text-sm font-semibold text-zinc-200">
-            <input id="modal-complete-checkbox" type="checkbox" class="trophy-check h-5 w-5 rounded border-zinc-500 bg-zinc-900" />
-            <span>تم الحصول على هذا التروفي</span>
-          </label>
-          <button
-            id="modal-done-btn"
-            type="button"
-            class="rounded-xl bg-white px-5 py-2 text-xs font-extrabold text-black transition hover:bg-zinc-200"
-          >
-            إغلاق
-          </button>
-        </div>
+        <button id="closeModalBtn" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-bold">إغلاق</button>
+      </div>
+      <p id="modalDesc" class="text-sm text-zinc-300 leading-relaxed"></p>
+      <div class="rounded-xl bg-zinc-950 border border-zinc-800 p-3 text-xs text-zinc-300 leading-relaxed">
+        <span class="font-bold text-emerald-400 block mb-1">نصيحة التنفيذ:</span>
+        <span id="modalTip"></span>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button id="modalToggleBtn" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-extrabold text-sm transition"></button>
       </div>
     </div>
   </div>
 
-  <!-- Toast -->
-  <div
-    id="toast-box"
-    class="pointer-events-none fixed bottom-5 left-1/2 z-50 hidden -translate-x-1/2 rounded-xl border border-white/20 bg-zinc-900/95 px-4 py-2.5 text-xs font-bold text-white shadow-xl backdrop-blur"
-  ></div>
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-xl bg-zinc-900 border border-emerald-500/50 text-xs font-bold text-emerald-300 shadow-lg"></div>
 
   <script>
-    const mk = (id, title, arName, grade, missable, shortDesc, summary, steps, tip) => ({
-      id,
-      title,
-      arName,
-      grade,
-      missable,
-      shortDesc,
-      summary,
-      steps: Array.isArray(steps) ? steps : [steps],
-      tip: tip || 'احفظ تقدمك في أكثر من خانة حفظ لتفادي أي خطأ.',
-    });
-
-    // Helper to build exact trophy counts per game cleanly with zero length mismatch
-    function buildTrophies(prefix, gameTitle, count, countsByGrade, missableIds, baseItems) {
-      const list = [];
-      const missableSet = new Set(missableIds || []);
-      const order = [
-        ['platinum', countsByGrade.platinum || 0],
-        ['gold', countsByGrade.gold || 0],
-        ['silver', countsByGrade.silver || 0],
-        ['bronze', countsByGrade.bronze || 0],
-      ];
-
-      let idx = 0;
-      for (const [grade, qty] of order) {
-        for (let i = 0; i < qty; i++) {
-          const preset = baseItems[idx];
-          const num = idx + 1;
-          const id = preset ? preset.id : `${prefix}-t-${num}`;
-          const title = preset ? preset.title : `${gameTitle} Trophy #${num}`;
-          const arName = preset ? preset.arName : grade === 'platinum' ? 'البلاتينيوم' : `تروفي ${num}`;
-          const shortDesc = preset ? preset.shortDesc : `إكمال متطلب التروفي رقم ${num} في ${gameTitle}.`;
-          const summary = preset ? preset.summary : `${shortDesc} (${gameTitle}).`;
-          const steps = preset ? preset.steps : [
-            `اتبع متطلب ${title} داخل اللعبة حتى يظهر إشعار التروفي.`,
-            'تجنب استخدام الشفرات (Cheats) أثناء المحاولة.',
-          ];
-          const tip = preset ? preset.tip : 'احتفظ بحفظ يدوي قبل المهام أو التحديات الخاصة.';
-          list.push(mk(id, title, arName, grade, missableSet.has(id), shortDesc, summary, steps, tip));
-          idx++;
-          if (list.length >= count) return list;
-        }
-      }
-      return list;
-    }
-
     const GAMES = [
       {
-        id: 'gta3',
-        group: 'الثلاثية المحسنة (The Definitive Edition)',
-        shortTitle: 'GTA III',
-        emblem: 'III',
-        title: 'GTA III: Definitive Edition',
-        badge: 'الثلاثية المحسنة • 29 تروفي',
-        accent: '#f59e0b',
-        accentSoft: 'rgba(245, 158, 11, 0.14)',
-        accentBorder: 'rgba(245, 158, 11, 0.48)',
-        notice: 'القائمة الكاملة لـ GTA III (29 تروفي). أنهِ مهام كل جزيرة قبل الانتقال للتي تليها لتفادي التروفيات القابلة للفقد.',
-        platinumHours: '35–50 ساعة',
-        platinumDifficulty: 'الصعوبة: 5/10',
-        platinumNote: 'يشمل إكمال 100%، 100 حزمة مخفية، ومهام العصابات.',
-        trophies: buildTrophies(
-          'gta3',
-          'GTA III',
-          29,
-          { platinum: 1, gold: 6, silver: 7, bronze: 15 },
-          ['gta3-100', 'gta3-no-scratch', 'gta3-planned'],
-          [
-            mk('gta3-king', 'King of Liberty City', 'البلاتينيوم', 'platinum', false, 'افتح جميع تروفيات GTA III.', 'البلاتينيوم الرسمي لـ GTA III.', ['أنهِ القصة و100% وجميع المهام الجانبية.']),
-            mk('gta3-100', "Is That All You've Got?", 'إكمال 100%', 'gold', true, 'حقق نسبة 100% في اللعبة.', 'يشمل القصة، السباقات، القفزات، والـ 100 حزمة.', ['أنهِ مهام Portland وKenji قبل التقدم الحاسم.']),
-            mk('gta3-no-scratch', 'Without a Scratch', 'بدون خدش', 'silver', true, 'أنهِ مهمة Mike Lips Last Lunch بدون ضرر للسيارة.', 'تروفي قابل للفقد إذا تضررت السيارة.', ['قد السيارة ببطء إلى مرآب التفخيخ ثم أرجعها.']),
-            mk('gta3-planned', 'Planned Ahead', 'تخطيط مسبق', 'silver', true, 'أنهِ مهمة Chunky Lee Chong بأسلوب التخطيط المسبق.', 'قابل للفقد مرتبط بالمهمة.', ['فخّخ السيارة أو استخدم القنص من بعيد.']),
-          ]
-        ),
-      },
-      {
-        id: 'gtavc',
-        group: 'الثلاثية المحسنة (The Definitive Edition)',
-        shortTitle: 'GTA Vice City',
-        emblem: 'VC',
-        title: 'GTA Vice City: Definitive Edition',
-        badge: 'الثلاثية المحسنة • 34 تروفي',
-        accent: '#ec4899',
-        accentSoft: 'rgba(236, 72, 153, 0.14)',
-        accentBorder: 'rgba(236, 72, 153, 0.48)',
-        notice: 'القائمة الكاملة لـ GTA Vice City (34 تروفي). احفظ قبل المهام ذات الشروط الخاصة مثل Iron-y.',
-        platinumHours: '35–45 ساعة',
-        platinumDifficulty: 'الصعوبة: 5/10',
-        platinumNote: 'يشمل شراء العقارات، 100 حزمة، ورفع التقييم إلى Godfather.',
-        trophies: buildTrophies(
-          'vc',
-          'GTA Vice City',
-          34,
-          { platinum: 1, gold: 5, silver: 8, bronze: 20 },
-          ['vc-iron-y'],
-          [
-            mk('vc-kingpin', 'Kingpin', 'البلاتينيوم', 'platinum', false, 'افتح جميع تروفيات GTA Vice City.', 'البلاتينيوم الكامل لـ Vice City.', ['أكمل القصة، العقارات، 100%، وGodfather.']),
-            mk('vc-done-all', 'Done it All', 'إكمال 100%', 'gold', false, 'حقق نسبة 100% في اللعبة.', 'يشمل العقارات، السباقات، Rampages، والقفزات.', ['اشترِ جميع الممتلكات وأكمل مهامها.']),
-            mk('vc-iron-y', 'Iron-y', 'ضربة الجولف', 'silver', true, 'اقضِ على هدف العقارات في Four Iron بمضرب الجولف.', 'قابل للفقد مرتبط بمهمة Four Iron.', ['احفظ قبل المهمة واستخدم مضرب الجولف.']),
-          ]
-        ),
-      },
-      {
-        id: 'gtasa',
-        group: 'الثلاثية المحسنة (The Definitive Edition)',
-        shortTitle: 'GTA San Andreas',
-        emblem: 'SA',
+        id: 'sa',
+        short: 'SA',
         title: 'GTA: San Andreas (Definitive)',
-        badge: 'الثلاثية المحسنة • 35 تروفي',
-        accent: '#22c55e',
-        accentSoft: 'rgba(34, 197, 94, 0.14)',
-        accentBorder: 'rgba(34, 197, 94, 0.45)',
-        notice: 'القائمة الكاملة لـ GTA: San Andreas – The Definitive Edition (35 تروفي). تجنب الشفرات واحتفظ بنسخ حفظ احتياطية.',
-        platinumHours: '30–45 ساعة',
-        platinumDifficulty: 'الصعوبة: 4/10',
-        platinumNote: 'تقل المدة بإنهاء الإسعاف والشرطة مبكراً وإكمال 100%.',
-        trophies: buildTrophies(
-          'sa',
-          'GTA San Andreas',
-          35,
-          { platinum: 1, gold: 4, silver: 11, bronze: 19 },
-          [],
-          [
-            mk('sa-i-aint-no-buster', "I Ain't No Buster", 'البلاتينيوم', 'platinum', false, 'احصل على جميع التروفيات الأخرى في San Andreas.', 'تروفي البلاتينيوم الأيقوني الكامل لـ GTA San Andreas.', ['أكمل القصة، المهام الجانبية، المقتنيات، ونسبة 100%.'], 'لا تستخدم أي شفرات لأنها تعطل التروفيات.'),
-            mk('sa-end-of-line', 'The End of the Line', 'نهاية المطاف', 'gold', false, 'أكمل المهمة الأخيرة في قصة San Andreas.', 'تروفي قصصي في نهاية اللعبة.', ['جهّز دروعاً كاملة وM4 وRPG.']),
-            mk('sa-remastered', 'Remastered', 'إكمال 100%', 'gold', false, 'حقق نسبة 100% في اللعبة.', 'يشمل القصة، المقتنيات، المدارس، والسباقات.', ['ابدأ بـ Paramedic ثم Firefighter وVigilante.']),
-            mk('sa-getting-started', 'Getting Started', 'البداية', 'bronze', false, 'أكمل مهمة Big Smoke الأولى.', 'تروفي قصصي في بداية اللعبة.', ['اتبع CJ للقاء Big Smoke ثم العودة.']),
-          ]
-        ),
+        est: '30–45 ساعة',
+        note: 'تجنب الشفرات أثناء السعي للتروفيات واحتفظ بحفظات متعددة قبل المهام الطويلة.',
+        trophies: [
+          { id: 'sa_1', code: 'You have your whole life ahead of you', ar: 'أمامك العمر كله', type: 'platinum', missable: false, desc: 'احصل على جميع التروفيات في GTA: San Andreas.', tip: 'يُفتح تلقائياً بعد إتمام بقية التروفيات.' },
+          { id: 'sa_2', code: 'Getting Started', ar: 'البداية', type: 'bronze', missable: false, desc: 'أكمل مهمة Big Smoke.', tip: 'مهمة افتتاحية في القصة.' },
+          { id: 'sa_3', code: 'The End of the Line - Part 1', ar: 'نهاية الطريق - الجزء 1', type: 'silver', missable: false, desc: 'أكمل مهمة Green Sabre.', tip: 'نقطة تحول رئيسية في القصة.' },
+          { id: 'sa_4', code: 'End of the Line', ar: 'نهاية المطاف', type: 'gold', missable: false, desc: 'أكمل مهمة End of the Line.', tip: 'جهّز درعاً وأسلحة ثقيلة قبل دخول المبنى.' },
+          { id: 'sa_5', code: 'Time to Kill', ar: 'حان وقت التصفية', type: 'bronze', missable: false, desc: 'أكمل مهمة Big Smoke في لوس سانتوس.', tip: 'استخدم التغطية أثناء المطاردة.' },
+          { id: 'sa_6', code: 'Represent', ar: 'تمثيل الحي', type: 'bronze', missable: false, desc: 'أكمل مهمة Home Invasion.', tip: 'تحرك بهدوء داخل المنزل لتفادي إثارة الانتباه.' },
+          { id: 'sa_7', code: 'What the City Needs', ar: 'ما تحتاجه المدينة', type: 'silver', missable: false, desc: 'سيطر على جميع مناطق العصابات في لوس سانتوس.', tip: 'ابدأ حرب العصابات في المناطق المتجاورة لتسهيل السيطرة.' },
+          { id: 'sa_8', code: 'School’s Out', ar: 'انتهت الدراسة', type: 'silver', missable: false, desc: 'أكمل مهمة Amphibious Assault.', tip: 'ارفع مستوى الرئة (Lung Capacity) بالغطس قبل المهمة.' },
+          { id: 'sa_9', code: 'Yay Layer Cake', ar: 'كعكة الطبقات', type: 'silver', missable: false, desc: 'أكمل مهمة Yay Ka-Boom-Boom.', tip: 'انتبه للانفجارات داخل المصنع واخرج في الوقت المناسب.' },
+          { id: 'sa_10', code: ' Grove 4 Life', ar: 'عصابة غروف للأبد', type: 'gold', missable: false, desc: 'أكمل جميع مهام لوس سانتوس الرئيسية.', tip: 'احفظ اللعبة قبل كل سلسلة مهام.' },
+          { id: 'sa_11', code: 'A Home in the Hills', ar: 'منزل في التلال', type: 'silver', missable: false, desc: 'أكمل مهمة Vertical Bird.', tip: 'تدرّب على التحكم بالطائرة الحربية.' },
+          { id: 'sa_12', code: 'Freshen up the Neighborhood', ar: 'تنظيف الحي', type: 'bronze', missable: false, desc: 'احصل على أقصى احترام (Respect).', tip: 'أكمل المهام وارتدِ ملابس مناسبة.' },
+          { id: 'sa_13', code: 'Savior', ar: 'المنقذ', type: 'bronze', missable: true, desc: 'أكمل المستوى 12 من مهمة المسعف (Paramedic).', tip: 'يُفضّل إنهاؤه مبكراً في لوس سانتوس أو أنجيل باين لتفادي عداوة العصابات.' },
+          { id: 'sa_14', code: 'Remington, Campbell, and Watson', ar: 'ريمنغتون وكامبل وواتسون', type: 'bronze', missable: false, desc: 'أكمل مهمة 555 We Tip.', tip: 'اركن السيارة بعناية دون خدوش.' },
+          { id: 'sa_15', code: 'Assertive', ar: 'الحازم', type: 'bronze', missable: true, desc: 'أكمل المستوى 12 من مهمة Vigilante (الشرطة).', tip: 'استخدم دبابة Rhino أو طائرة Hunter لتسهيل المراحل العليا.' },
+          { id: 'sa_16', code: 'Who’s Your Daddy?', ar: 'من زعيمك؟', type: 'silver', missable: false, desc: 'أكمل مهمة Saint Mark’s Bistro.', tip: 'استخدم سلاحاً سريع الإطلاق في الممرات الضيقة.' },
+          { id: 'sa_17', code: 'Bike or Busted', ar: 'دراجة أو توقيف', type: 'bronze', missable: false, desc: 'أكمل مهمة Wu Zi Mu.', tip: 'تجنب الاصطدام في المنعطفات الحادة.' },
+          { id: 'sa_18', code: 'Not a Player', ar: 'لست لاعباً عادياً', type: 'bronze', missable: false, desc: 'واعد صديقة ووصل نسبة العلاقة إلى 100%.', tip: 'اختر الأنشطة التي تفضلها الصديقة.' },
+          { id: 'sa_19', code: 'Lemonade Stand', ar: 'كشك الليمون', type: 'silver', missable: false, desc: 'امتلك جميع العقارات المتاحة في الخريطة.', tip: 'اجمع المال من السباقات والاستثمارات.' },
+          { id: 'sa_20', code: 'Smokin’ hot', ar: 'حماس مشتعل', type: 'bronze', missable: false, desc: 'أكمل مهمة Burning Desire.', tip: 'استخدم طفاية الحريق لإنقاذ الجميع بسرعة.' },
+          { id: 'sa_21', code: 'Key to Her Heart', ar: 'مفتاح قلبها', type: 'bronze', missable: true, desc: 'احصل على بطاقة الوصول من Millie Perkins.', tip: 'تأكد من عدم قتلها أو إفساد العلاقة قبل أخذ البطاقة في مهمة الكازينو.' },
+          { id: 'sa_22', code: 'Lock & Load', ar: 'تجهيز وإطلاق', type: 'bronze', missable: false, desc: 'أصلح 10 سيارات في ورشة TransFender.', tip: 'يمكن تنفيذها على مراحل.' },
+          { id: 'sa_23', code: 'What happens in Vegas...', ar: 'ما يحدث في فيغاس...', type: 'gold', missable: false, desc: 'أكمل مهمة Breaking the Bank at Caligula’s.', tip: 'اتبع خطة السرقة بهدوء.' },
+          { id: 'sa_24', code: 'All dressed up', ar: 'بكامل الأناقة', type: 'bronze', missable: false, desc: 'اجمع كل الملابس في الخزائن.', tip: 'زر المتاجر المختلفة في المدن الثلاث.' },
+          { id: 'sa_25', code: 'The Right Stuff', ar: 'المهارة المطلوبة', type: 'silver', missable: false, desc: 'احصل على رتبة ذهبية في جميع اختبارات مدرسة الطيران.', tip: 'استخدم الفرامل والانعطاف التدريجي في الحلقات.' },
+          { id: 'sa_26', code: 'Driven to Destruction', ar: 'قيادة نحو الدمار', type: 'bronze', missable: false, desc: 'أكمل مهمة (العدالة الأهلية / سباقات التحمل).', tip: 'حافظ على سلامة المركبة في اللفات الأخيرة.' },
+          { id: 'sa_27', code: 'Zeroing in', ar: 'تصويب دقيق', type: 'silver', missable: false, desc: 'أكمل مهمة New Model Army.', tip: 'أزِل العوائق أولاً قبل توجيه المروحية.' },
+          { id: 'sa_28', code: 'Spy Family', ar: 'عائلة جواسيس', type: 'bronze', missable: false, desc: 'أكمل مهمة Jizzy.', tip: 'احمل سلاحاً بعيد المدى للمطاردة.' },
+          { id: 'sa_29', code: 'San Fierro Racer', ar: 'متسابق سان فييرو', type: 'bronze', missable: false, desc: 'فز بجميع سباقات سان فييرو.', tip: 'عدّل السيارة في TransFender قبل السباق.' },
+          { id: 'sa_30', code: 'LP 1893', ar: 'أسطورة الشوارع', type: 'silver', missable: false, desc: 'أكمل جميع التحديات الفرعية للسيارات والدراجات.', tip: 'تدرب على مسارات القفز.' },
+          { id: 'sa_31', code: 'Busted', ar: 'تم القبض عليك', type: 'bronze', missable: false, desc: 'تعرّض للاعتقال 50 مرة.', tip: 'يمكن إتمامها بسرعة عند الشرطة.' },
+          { id: 'sa_32', code: 'Wasted', ar: 'انتهى أمرك', type: 'bronze', missable: false, desc: 'مُت 50 مرة.', tip: 'تُحسب تلقائياً أثناء اللعب.' },
+          { id: 'sa_33', code: 'Cesar Vialpando', ar: 'سيزار فيالباندو', type: 'bronze', missable: false, desc: 'أكمل مهمة Cesar Vialpando.', tip: 'اضغط الأزرار في توقيت الدائرة.' },
+          { id: 'sa_34', code: 'Gossen’s Creek', ar: 'نبع غوسن', type: 'silver', missable: false, desc: 'اجمع كل الحدوات (Horseshoes) والمحار (Oysters).', tip: 'استخدم خريطة تفاعلية لعدم تفويت أي عنصر.' },
+          { id: 'sa_35', code: '100% Complete', ar: 'إكمال 100%', type: 'gold', missable: false, desc: 'أكمل اللعبة بنسبة 100%.', tip: 'يشمل المهام، المناطق، المدارس، والأنشطة الجانبية.' }
+        ]
       },
       {
-        id: 'gta4',
-        group: 'الأجزاء الرئيسية',
-        shortTitle: 'GTA IV',
-        emblem: 'IV',
-        title: 'Grand Theft Auto IV',
-        badge: 'الجزء الرابع • 51 تروفي',
-        accent: '#60a5fa',
-        accentSoft: 'rgba(96, 165, 250, 0.14)',
-        accentBorder: 'rgba(96, 165, 250, 0.45)',
-        notice: 'القائمة الكاملة لـ GTA IV (51 تروفي). انتبه لتروفي Liberty City Minute القابل للفقد (أقل من 30 ساعة).',
-        platinumHours: '100–150 ساعة',
-        platinumDifficulty: 'الصعوبة: 7/10',
-        platinumNote: 'يشمل القصة تحت 30 ساعة، 200 حمامة، ومتطلبات الأونلاين.',
-        trophies: buildTrophies(
-          'gta4',
-          'GTA IV',
-          51,
-          { platinum: 1, gold: 1, silver: 5, bronze: 44 },
-          ['gta4-minute'],
-          [
-            mk('gta4-plat', 'Taking A Liberty', 'البلاتينيوم', 'platinum', false, 'افتح جميع تروفيات GTA IV.', 'البلاتينيوم الرسمي لـ Grand Theft Auto IV.', ['أنهِ القصة تحت 30 ساعة وأكمل 100%.']),
-            mk('gta4-minute', 'Liberty City Minute', 'أقل من 30 ساعة', 'bronze', true, 'أنهِ القصة الرئيسية في أقل من 30 ساعة.', 'قابل للفقد إذا طالت مدة القصة.', ['استخدم التاكسي وتجاهل المهام الجانبية غير المطلوبة.']),
-          ]
-        ),
+        id: 'iii',
+        short: 'III',
+        title: 'GTA III (Definitive)',
+        est: '25–35 ساعة',
+        note: 'بعض المهام الجانبية ترتبط بتقدم القصة في الجزر الثلاث.',
+        trophies: [
+          { id: 'iii_1', code: 'Is That All You’ve Got?', ar: 'هل هذا كل ما لديك؟', type: 'platinum', missable: false, desc: 'احصل على جميع تروفيات GTA III.', tip: 'يفتح بعد إكمال البقية.' },
+          { id: 'iii_2', code: 'By a Mile', ar: 'بفارق شاسع', type: 'silver', missable: false, desc: 'أكمل مهمة Turismo.', tip: 'استخدم سيارة سريعة وراقب الخريطة.' },
+          { id: 'iii_3', code: 'A Ride in the Park', ar: 'جولة في الحديقة', type: 'bronze', missable: true, desc: 'أكمل مهمة Paramdic قبل إغلاق بعض المسارات.', tip: 'أنهِها في بورتلاند مبكراً.' }
+        ]
       },
       {
-        id: 'gtav',
-        group: 'الأجزاء الرئيسية',
-        shortTitle: 'GTA V',
-        emblem: 'V',
-        title: 'Grand Theft Auto V',
-        badge: '51 تروفي • 6 قابلة للفقد',
-        accent: '#38bdf8',
-        accentSoft: 'rgba(56, 189, 248, 0.14)',
-        accentBorder: 'rgba(56, 189, 248, 0.45)',
-        notice: 'القائمة الكاملة لـ GTA V (51 تروفي: 33 أوفلاين / 18 أونلاين). اختر Option C في المهمة الأخيرة لتفادي فقدان التروفيات الـ 6.',
-        platinumHours: '150+ ساعة',
-        platinumDifficulty: 'الصعوبة: 5/10',
-        platinumNote: 'حوالي 50–60 ساعة للقصة و100+ ساعة لـ GTA Online و70 ذهبية.',
-        trophies: buildTrophies(
-          'gtav',
-          'GTA V',
-          51,
-          { platinum: 1, gold: 3, silver: 5, bronze: 42 },
-          ['gtav-kifflom', 'gtav-tp-arms', 'gtav-red-mist', 'gtav-altruist', 'gtav-alive', 'gtav-three-man'],
-          [
-            mk('gtav-plat', 'Los Santos Legend', 'البلاتينيوم', 'platinum', false, 'افتح جميع تروفيات GTA V.', 'البلاتينيوم الرسمي لـ GTA V.', ['اختر Option C وأنجز 100% و70 ذهبية والأونلاين.']),
-            mk('gtav-kifflom', 'Kifflom!', 'طائفة Epsilon', 'silver', true, 'أكمل سلسلة مهام Epsilon بـ Michael.', 'قابل للفقد إذا لم تُنهِ السلسلة أو اخترت A/B.', ['أكمل التبرعات والرداء والمشي في الصحراء.']),
-            mk('gtav-tp-arms', 'TP Industries Arms Race', 'سباق تسلح تريفور', 'bronze', true, 'أكمل 10 مهام تهريب أسلحة بـ Trevor.', 'قابل للفقد حسب اختيار النهاية.', ['أنهِ 5 بالطائرة و5 بـ Dune Buggy.']),
-            mk('gtav-red-mist', 'Red Mist', 'الضباب الأحمر', 'bronze', true, 'أكمل جميع الـ 5 Rampages الخاصة بـ Trevor.', 'قابل للفقد إذا فُقد Trevor.', ['أنهِها مبكراً مع الدروع.']),
-            mk('gtav-altruist', 'Altruist Acolyte', 'مساعد الطائفة', 'bronze', true, 'وصّل ضحايا عشوائيين لطائفة Altruist.', 'قابل للفقد لكون الفرص محدودة.', ['احفظ يدوياً قبل المهمة الأخيرة.']),
-            mk('gtav-alive', 'Wanted: Alive or Alive', 'مطلوب حياً', 'bronze', true, 'سلّم هدف Bail Bond حياً بـ Trevor.', 'قابل للفقد إذا لم تُنهِ مهام Maude.', ['استخدم الصعق أو أضعف الهدف دون قتله.']),
-            mk('gtav-three-man', 'Three Man Army', 'جيش من 3 رجال', 'bronze', true, 'انجُ بـ 3 نجوم مع الشخصيات الثلاثة لمدة 3 دقائق.', 'قابل للفقد حسب اختيار النهاية.', ['اختر Option C واهرب للصحراء.']),
-          ]
-        ),
+        id: 'vc',
+        short: 'VC',
+        title: 'GTA: Vice City (Definitive)',
+        est: '25–35 ساعة',
+        note: 'انتبه لتروفي Take the Cannoli ونسبة الدقة في الإحصائيات.',
+        trophies: [
+          { id: 'vc_1', code: 'Kingpin', ar: 'ملك المدينة', type: 'platinum', missable: false, desc: 'احصل على جميع تروفيات Vice City.', tip: 'يفتح بعد إكمال البقية.' },
+          { id: 'vc_2', code: 'Take the Cannoli', ar: 'خذ الكانولي', type: 'gold', missable: false, desc: 'اصل إلى رتبة Godfather.', tip: 'ارفع الإجرام والدقة معاً.' }
+        ]
       },
       {
-        id: 'gtavi',
-        group: 'إصدارات حديثة / قادمة',
-        shortTitle: 'GTA VI',
-        emblem: 'VI',
-        title: 'Grand Theft Auto VI',
-        badge: '55 تروفي • 0 أونلاين',
-        accent: '#f43f5e',
-        accentSoft: 'rgba(244, 63, 94, 0.14)',
-        accentBorder: 'rgba(244, 63, 94, 0.48)',
-        notice: 'القائمة الكاملة لـ GTA VI (55 تروفي: كلها أوفلاين، 0 أونلاين، 0 قابل للفقد). احتفظ بحفظ يدوي في بداية ونهاية كل فصل.',
-        platinumHours: '~200 ساعة',
-        platinumDifficulty: 'الصعوبة: 4/10 • 0 أونلاين',
-        platinumNote: 'تشمل الفصول الخمسة، قائمة 100% (A Long Road)، و250 حيلة.',
-        trophies: buildTrophies(
-          'gtavi',
-          'GTA VI',
-          55,
-          { platinum: 1, gold: 2, silver: 6, bronze: 46 },
-          [],
-          [
-            mk('gtavi-plat', 'Vice Got a Price!', 'البلاتينيوم', 'platinum', false, 'افتح جميع تروفيات GTA VI.', 'البلاتينيوم الرسمي لـ Grand Theft Auto VI.', ['أنهِ الفصول الخمسة وأكمل قائمة 100%.']),
-            mk('gtavi-long-road', 'A Long Road', 'إكمال 100%', 'gold', false, 'حقق نسبة 100% في قائمة الإكمال.', 'تشمل فحص المركبات، دراسة الحيوانات، والتحديات.', ['ابدأ بالمسح والمراقبة مبكراً.']),
-            mk('gtavi-cunning-stunts', 'Cunning Stunts', 'البهلوانيات (250 حيلة)', 'gold', false, 'أكمل 250 حيلة بهلوانية.', 'المرور تحت الجسور هو الأسرع.', ['تابع التقدم من قائمة Activities > Stunts.']),
-          ]
-        ),
-      },
-    ];
-
-    const STORAGE_PREFIX = 'gta_hub_clean_v1_';
-    let activeGameId = localStorage.getItem('gta_hub_active_game') || 'gtasa';
-    if (!GAMES.some((g) => g.id === activeGameId)) activeGameId = 'gtasa';
-
-    const progressCache = {};
-    let gradeFilter = 'all';
-    let statusFilter = 'all';
-    let searchQuery = '';
-    let activeModalTrophyId = null;
-    let resetPending = false;
-
-    const getGame = (id = activeGameId) => GAMES.find((g) => g.id === id) || GAMES[0];
-
-    function getProgressSet(gameId) {
-      if (progressCache[gameId]) return progressCache[gameId];
-      try {
-        const raw = JSON.parse(localStorage.getItem(STORAGE_PREFIX + gameId) || '[]');
-        progressCache[gameId] = new Set(Array.isArray(raw) ? raw : []);
-      } catch {
-        progressCache[gameId] = new Set();
-      }
-      return progressCache[gameId];
-    }
-
-    function saveProgressSet(gameId) {
-      try {
-        localStorage.setItem(STORAGE_PREFIX + gameId, JSON.stringify([...getProgressSet(gameId)]));
-      } catch {}
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById('toast-box');
-      el.textContent = msg;
-      el.classList.remove('hidden');
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.add('hidden'), 2000);
-    }
-
-    function getGradeMeta(grade) {
-      if (grade === 'platinum') return { label: 'بلاتينيوم', cls: 'border border-sky-300/40 bg-sky-400/15 text-sky-200', color: '#7dd3fc' };
-      if (grade === 'gold') return { label: 'ذهبي', cls: 'border border-yellow-400/40 bg-yellow-400/15 text-yellow-200', color: '#facc15' };
-      if (grade === 'silver') return { label: 'فضي', cls: 'border border-zinc-300/40 bg-zinc-300/15 text-zinc-100', color: '#e4e4e7' };
-      return { label: 'برونزي', cls: 'border border-orange-400/40 bg-orange-400/15 text-orange-200', color: '#fb923c' };
-    }
-
-    function renderTrophySVG(grade, size = 'h-4 w-4') {
-      const c = getGradeMeta(grade).color;
-      return `<svg class="${size} shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4h10v3a5 5 0 0 1-10 0V4Z" fill="${c}" fill-opacity="0.92"/><path d="M7 6H4.5A1.5 1.5 0 0 0 3 7.5v.5A4 4 0 0 0 7 12" stroke="${c}" stroke-width="1.8" stroke-linecap="round"/><path d="M17 6h2.5A1.5 1.5 0 0 1 21 7.5v.5a4 4 0 0 1-4 4" stroke="${c}" stroke-width="1.8" stroke-linecap="round"/><path d="M12 12v4m-4 4h8l-1-4H9l-1 4Z" fill="${c}" fill-opacity="0.86"/></svg>`;
-    }
-
-    function renderTrophyArt(trophy, game, size = 'h-16 w-16') {
-      const accent = game.accent;
-      if (trophy.grade === 'platinum' || trophy.id.includes('buster') || trophy.id.includes('plat')) {
-        return `
-          <svg class="${size} shrink-0 drop-shadow" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <rect x="6" y="10" width="52" height="44" rx="4" transform="rotate(-7 32 32)" fill="#9aa594" stroke="#1d211d" stroke-width="2.5"/>
-            <rect x="8" y="8" width="48" height="48" rx="4" transform="rotate(4 32 32)" fill="#d8ded0" stroke="#1d211d" stroke-width="2.5"/>
-            <rect x="10" y="10" width="44" height="44" rx="4" fill="#181a18" stroke="${accent}" stroke-width="2"/>
-            <text x="32" y="40" text-anchor="middle" fill="#f8fafc" font-family="Georgia, serif" font-weight="900" font-size="${game.emblem.length > 2 ? '16' : '22'}">${game.emblem}</text>
-          </svg>
-        `;
-      }
-      return `
-        <svg class="${size} shrink-0 drop-shadow" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <rect x="3" y="3" width="58" height="58" rx="10" fill="#161922" stroke="${accent}" stroke-opacity="0.65" stroke-width="2"/>
-          <path d="M32 12l16 9v22l-16 9-16-9V21l16-9Z" fill="${accent}" fill-opacity="0.22" stroke="${accent}" stroke-width="2.2"/>
-          <text x="32" y="38" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="900" font-size="${game.emblem.length > 2 ? '13' : '18'}">${game.emblem}</text>
-        </svg>
-      `;
-    }
-
-    function applyTheme(game) {
-      const r = document.documentElement.style;
-      r.setProperty('--accent', game.accent);
-      r.setProperty('--accent-soft', game.accentSoft);
-      r.setProperty('--accent-border', game.accentBorder);
-    }
-
-    function renderDrawer() {
-      const groups = {};
-      GAMES.forEach((g) => {
-        (groups[g.group] = groups[g.group] || []).push(g);
-      });
-      document.getElementById('drawer-games-list').innerHTML = Object.entries(groups)
-        .map(([group, games]) => `
-          <div>
-            <h3 class="mb-2 px-1 text-[11px] font-bold text-zinc-400">${group}</h3>
-            <div class="space-y-2">
-              ${games.map((g) => {
-                const done = getProgressSet(g.id).size;
-                const pct = g.trophies.length ? Math.round((done / g.trophies.length) * 100) : 0;
-                const active = g.id === activeGameId;
-                return `
-                  <button type="button" data-select-game="${g.id}" class="flex w-full items-center justify-between gap-3 rounded-xl border p-2.5 text-right transition ${active ? 'border-white/40 bg-white/10' : 'border-psBorder bg-psCard hover:border-white/25 hover:bg-psCardHover'}">
-                    <div class="flex min-w-0 items-center gap-3">
-                      <span class="flex h-10 w-11 shrink-0 items-center justify-center rounded-lg border font-en text-sm font-black text-white" style="border-color:${g.accentBorder};background:${g.accentSoft};">${g.emblem}</span>
-                      <div class="min-w-0">
-                        <div class="truncate font-en text-sm font-bold text-white">${g.shortTitle}</div>
-                        <div class="truncate text-[10px] text-zinc-400">${g.trophies.length} تروفي • ${g.platinumHours}</div>
-                      </div>
-                    </div>
-                    <span class="font-en text-xs font-bold text-zinc-300">${pct}%</span>
-                  </button>
-                `;
-              }).join('')}
-            </div>
-          </div>
-        `).join('');
-    }
-
-    function openDrawer() {
-      renderDrawer();
-      document.getElementById('drawer-backdrop').classList.remove('hidden');
-      const d = document.getElementById('game-drawer');
-      d.classList.remove('translate-x-full', 'opacity-0');
-    }
-
-    function closeDrawer() {
-      const d = document.getElementById('game-drawer');
-      d.classList.add('translate-x-full', 'opacity-0');
-      setTimeout(() => document.getElementById('drawer-backdrop').classList.add('hidden'), 200);
-    }
-
-    function updateHeader() {
-      const game = getGame();
-      const total = game.trophies.length;
-      const done = getProgressSet(game.id).size;
-      const pct = total ? Math.round((done / total) * 100) : 0;
-
-      document.getElementById('header-emblem').textContent = game.emblem;
-      document.getElementById('header-title').textContent = game.title;
-      document.getElementById('header-badge').textContent = game.badge;
-      document.getElementById('stats-count').textContent = `${done} / ${total}`;
-      document.getElementById('stats-percent').textContent = `${pct}%`;
-      document.getElementById('progress-bar').style.width = `${pct}%`;
-
-      const notice = document.getElementById('game-notice');
-      notice.textContent = game.notice;
-      notice.style.borderColor = game.accentBorder;
-      notice.style.backgroundColor = game.accentSoft;
-
-      document.getElementById('platinum-hours').textContent = game.platinumHours;
-      document.getElementById('platinum-difficulty').textContent = game.platinumDifficulty;
-      document.getElementById('platinum-note').textContent = game.platinumNote;
-    }
-
-    function renderList() {
-      const game = getGame();
-      const set = getProgressSet(game.id);
-      const q = searchQuery.trim().toLowerCase();
-
-      const items = game.trophies.filter((t) => {
-        if (gradeFilter !== 'all' && t.grade !== gradeFilter) return false;
-        if (statusFilter === 'missable' && !t.missable) return false;
-        if (statusFilter === 'non-missable' && t.missable) return false;
-        if (statusFilter === 'done' && !set.has(t.id)) return false;
-        if (statusFilter === 'todo' && set.has(t.id)) return false;
-        if (!q) return true;
-        return t.title.toLowerCase().includes(q) || t.arName.toLowerCase().includes(q) || t.shortDesc.toLowerCase().includes(q);
-      });
-
-      const list = document.getElementById('trophy-list');
-      const empty = document.getElementById('empty-state');
-      if (!items.length) {
-        list.innerHTML = '';
-        empty.classList.remove('hidden');
-        return;
-      }
-      empty.classList.add('hidden');
-
-      list.innerHTML = items.map((t) => {
-        const isDone = set.has(t.id);
-        const g = getGradeMeta(t.grade);
-        const missBadge = t.missable
-          ? '<span class="rounded-md border border-amber-400/40 bg-amber-500/15 px-2 py-0.5 text-[11px] font-bold text-amber-200">قابل للفقد</span>'
-          : '<span class="rounded-md border border-emerald-400/35 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-bold text-emerald-200">غير قابل للفقد</span>';
-
-        return `
-          <article data-trophy-id="${t.id}" class="ps-banner group flex cursor-pointer items-center justify-between gap-3 rounded-xl border ${isDone ? 'border-white/35 opacity-90' : 'border-psBorder hover:border-white/30'} p-3 sm:p-3.5 transition">
-            <div class="flex min-w-0 flex-1 items-center gap-3.5">
-              <button type="button" data-open-modal="${t.id}" class="shrink-0 transition group-hover:scale-105" title="عرض الشرح وأفضل طريقة">
-                ${renderTrophyArt(t, game, 'h-16 w-16')}
-              </button>
-              <div class="min-w-0 flex-1">
-                <div class="flex flex-wrap items-center gap-2">
-                  ${renderTrophySVG(t.grade, 'h-4 w-4')}
-                  <h2 class="truncate font-en text-sm font-extrabold text-white sm:text-base">${t.title}</h2>
-                  <span class="rounded-md px-2 py-0.5 text-[10px] font-bold ${g.cls}">${g.label}</span>
-                  ${missBadge}
-                </div>
-                <p class="mt-0.5 truncate text-xs text-zinc-400">
-                  ${isDone ? '<span class="font-en font-semibold text-emerald-300">Trophy earned!</span> • ' : ''}
-                  <span class="font-semibold text-zinc-300">${t.arName}:</span> ${t.shortDesc}
-                </p>
-              </div>
-            </div>
-            <div class="flex shrink-0 items-center pl-1" onclick="event.stopPropagation()">
-              <input type="checkbox" data-toggle-id="${t.id}" ${isDone ? 'checked' : ''} class="trophy-check h-5 w-5 cursor-pointer rounded border-zinc-500 bg-zinc-900" aria-label="تحديد كمكتمل" />
-            </div>
-          </article>
-        `;
-      }).join('');
-    }
-
-    function openModal(trophyId) {
-      const game = getGame();
-      const trophy = game.trophies.find((t) => t.id === trophyId);
-      if (!trophy) return;
-      activeModalTrophyId = trophy.id;
-      const g = getGradeMeta(trophy.grade);
-      const isDone = getProgressSet(game.id).has(trophy.id);
-
-      document.getElementById('modal-icon-box').innerHTML = renderTrophyArt(trophy, game, 'h-24 w-24 sm:h-28 sm:w-28');
-      document.getElementById('modal-title').innerHTML = `<span class="inline-flex items-center gap-2">${renderTrophySVG(trophy.grade, 'h-5 w-5')}<span>${trophy.title}</span></span>`;
-      document.getElementById('modal-subtitle').textContent = `${game.shortTitle} • ${trophy.arName}`;
-
-      const gb = document.getElementById('modal-grade-badge');
-      gb.className = `rounded-md px-2 py-0.5 text-[11px] font-bold ${g.cls}`;
-      gb.textContent = g.label;
-
-      const mb = document.getElementById('modal-missable-badge');
-      mb.className = trophy.missable
-        ? 'rounded-md border border-amber-400/40 bg-amber-500/15 px-2 py-0.5 text-[11px] font-bold text-amber-200'
-        : 'rounded-md border border-emerald-400/35 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-bold text-emerald-200';
-      mb.textContent = trophy.missable ? 'قابل للفقد' : 'غير قابل للفقد';
-
-      document.getElementById('modal-summary').textContent = trophy.summary;
-      document.getElementById('modal-steps').innerHTML = trophy.steps.map((s) => `<li>${s}</li>`).join('');
-      document.getElementById('modal-tip-box').textContent = trophy.tip;
-      document.getElementById('modal-complete-checkbox').checked = isDone;
-
-      const modal = document.getElementById('trophy-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeModal() {
-      const modal = document.getElementById('trophy-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      activeModalTrophyId = null;
-    }
-
-    function toggleTrophy(trophyId, value) {
-      const set = getProgressSet(activeGameId);
-      if (value) set.add(trophyId);
-      else set.delete(trophyId);
-      saveProgressSet(activeGameId);
-      updateHeader();
-      renderList();
-      if (activeModalTrophyId === trophyId) {
-        document.getElementById('modal-complete-checkbox').checked = value;
-      }
-    }
-
-    function syncFilterButtons() {
-      document.querySelectorAll('.grade-btn').forEach((b) => b.classList.toggle('accent-active', b.dataset.grade === gradeFilter));
-      document.querySelectorAll('.status-btn').forEach((b) => b.classList.toggle('accent-active', b.dataset.status === statusFilter));
-    }
-
-    function selectGame(id) {
-      activeGameId = id;
-      localStorage.setItem('gta_hub_active_game', id);
-      gradeFilter = 'all';
-      statusFilter = 'all';
-      searchQuery = '';
-      document.getElementById('search-input').value = '';
-      syncFilterButtons();
-      const game = getGame();
-      applyTheme(game);
-      updateHeader();
-      renderList();
-      closeDrawer();
-      showToast(`تم التبديل إلى ${game.shortTitle}`);
-    }
-
-    // Events
-    document.getElementById('open-drawer-btn').addEventListener('click', openDrawer);
-    document.getElementById('close-drawer-btn').addEventListener('click', closeDrawer);
-    document.getElementById('drawer-backdrop').addEventListener('click', closeDrawer);
-    document.getElementById('drawer-games-list').addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-select-game]');
-      if (btn) selectGame(btn.dataset.selectGame);
-    });
-
-    document.getElementById('trophy-list').addEventListener('click', (e) => {
-      const cb = e.target.closest('[data-toggle-id]');
-      if (cb) { toggleTrophy(cb.dataset.toggleId, cb.checked); return; }
-      const card = e.target.closest('[data-trophy-id]');
-      if (card) openModal(card.dataset.trophyId);
-    });
-
-    document.getElementById('search-input').addEventListener('input', (e) => {
-      searchQuery = e.target.value;
-      renderList();
-    });
-
-    document.getElementById('grade-filter-bar').addEventListener('click', (e) => {
-      const b = e.target.closest('.grade-btn');
-      if (!b) return;
-      gradeFilter = b.dataset.grade;
-      syncFilterButtons();
-      renderList();
-    });
-
-    document.getElementById('status-filter-bar').addEventListener('click', (e) => {
-      const b = e.target.closest('.status-btn');
-      if (!b) return;
-      statusFilter = b.dataset.status;
-      syncFilterButtons();
-      renderList();
-    });
-
-    document.getElementById('modal-complete-checkbox').addEventListener('change', (e) => {
-      if (activeModalTrophyId) toggleTrophy(activeModalTrophyId, e.target.checked);
-    });
-    document.getElementById('close-modal-btn').addEventListener('click', closeModal);
-    document.getElementById('modal-done-btn').addEventListener('click', closeModal);
-    document.getElementById('trophy-modal').addEventListener('click', (e) => {
-      if (e.target.id === 'trophy-modal') closeModal();
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        if (activeModalTrophyId) closeModal();
-        else closeDrawer();
-      }
-    });
-
-    document.getElementById('reset-btn').addEventListener('click', () => {
-      const game = getGame();
-      if (!resetPending) {
-        resetPending = true;
-        showToast(`اضغط «تصفير» مجدداً لمسح تقدم ${game.shortTitle}`);
-        setTimeout(() => { resetPending = false; }, 3000);
-        return;
-      }
-      resetPending = false;
-      progressCache[game.id] = new Set();
-      saveProgressSet(game.id);
-      updateHeader();
-      renderList();
-      showToast(`تم تصفير تقدم ${game.shortTitle}`);
-    });
-
-    // Init
-    applyTheme(getGame());
-    updateHeader();
-    renderList();
-  </script>
-</body>
-</html>
+        id: 'iv',
+        short: 'IV',
+        title: 'GTA IV',
+        est: '60–80 ساعة',
+        note
