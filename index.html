@@ -9,17 +9,17 @@
     body {
       margin: 0;
       font-family: Tahoma, Arial, sans-serif;
-      background: #0b0d10;
-      color: #f3f4f6;
-      line-height: 1.6;
+      background: #070b14;
+      color: #eef2ff;
+      line-height: 1.55;
     }
-    .wrap { max-width: 1020px; margin: 0 auto; padding: 16px; }
+    .wrap { max-width: 1060px; margin: 0 auto; padding: 16px; }
     header {
-      background: #12161c;
-      border-bottom: 1px solid #252c36;
+      background: rgba(11, 18, 34, 0.96);
+      border-bottom: 1px solid #1e2d4a;
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
     }
     .top {
       display: flex;
@@ -28,31 +28,49 @@
       align-items: center;
       gap: 12px;
     }
-    h1 { margin: 0; font-size: 20px; }
-    .sub { margin: 2px 0 0; font-size: 12px; color: #9ca3af; }
-    .actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .ps-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #1d4ed8, #0ea5e9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 14px;
+      color: #fff;
+      border: 1px solid #60a5fa;
+    }
+    h1 { margin: 0; font-size: 19px; }
+    .sub { margin: 2px 0 0; font-size: 12px; color: #94a3b8; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .pill {
-      background: #1a2029;
-      border: 1px solid #2e3846;
+      background: #111c33;
+      border: 1px solid #263b63;
       padding: 6px 12px;
       border-radius: 10px;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: bold;
     }
     button, select, input {
       font-family: inherit;
-      color: #f3f4f6;
-      background: #161b22;
-      border: 1px solid #2e3846;
+      color: #eef2ff;
+      background: #10192d;
+      border: 1px solid #263b63;
       border-radius: 10px;
       padding: 8px 12px;
       font-size: 13px;
     }
     button { cursor: pointer; font-weight: bold; }
-    button:hover { border-color: #22c55e; }
-    .btn-danger:hover { border-color: #ef4444; color: #fecaca; }
+    button:hover { border-color: #38bdf8; }
+    .btn-danger:hover { border-color: #f43f5e; color: #fecdd3; }
     .tabs { display: flex; gap: 8px; overflow-x: auto; margin-top: 12px; padding-bottom: 4px; }
-    .tab.active { background: #22c55e; color: #06210f; border-color: #22c55e; }
+    .tab.active {
+      background: #2563eb;
+      border-color: #60a5fa;
+      color: #fff;
+    }
     .filters {
       display: grid;
       grid-template-columns: 2fr 1fr 1fr;
@@ -61,51 +79,72 @@
     }
     @media (max-width: 720px) { .filters { grid-template-columns: 1fr; } }
     .card {
-      background: #12161c;
-      border: 1px solid #252c36;
+      background: #0d1526;
+      border: 1px solid #1d2d4a;
       border-radius: 14px;
-      padding: 14px;
+      padding: 12px 14px;
       margin-bottom: 10px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
       gap: 12px;
     }
-    .card.done { border-color: #16a34a; background: #0d2215; }
-    .info { flex: 1; text-align: right; cursor: pointer; }
-    .title-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .card.done {
+      border-color: #22c55e;
+      background: #0a2018;
+    }
+    .icon-box {
+      width: 58px;
+      height: 58px;
+      border-radius: 12px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #334155;
+      background: #070c17;
+      position: relative;
+      cursor: pointer;
+    }
+    .icon-box.platinum { border-color: #38bdf8; box-shadow: inset 0 0 14px rgba(56,189,248,0.22); }
+    .icon-box.gold { border-color: #facc15; box-shadow: inset 0 0 14px rgba(250,204,21,0.2); }
+    .icon-box.silver { border-color: #cbd5e1; box-shadow: inset 0 0 14px rgba(203,213,225,0.16); }
+    .icon-box.bronze { border-color: #fb923c; box-shadow: inset 0 0 14px rgba(251,146,60,0.18); }
+    .info { flex: 1; cursor: pointer; min-width: 0; }
+    .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .en { color: #94a3b8; font-size: 12px; }
     .tag {
       font-size: 11px;
       padding: 2px 8px;
       border-radius: 999px;
-      border: 1px solid #374151;
-      background: #1f2937;
+      border: 1px solid #334155;
+      background: #13203a;
     }
-    .tag.missable { border-color: #f43f5e; color: #fda4af; background: #3b0d18; }
-    .tag.gold { border-color: #eab308; color: #fde047; }
-    .tag.silver { border-color: #9ca3af; color: #e5e7eb; }
+    .tag.missable { border-color: #fb7185; color: #fecdd3; background: #3b0d1b; }
     .tag.platinum { border-color: #38bdf8; color: #7dd3fc; }
+    .tag.gold { border-color: #facc15; color: #fde047; }
+    .tag.silver { border-color: #cbd5e1; color: #e2e8f0; }
+    .tag.bronze { border-color: #fb923c; color: #fdba74; }
+    .desc { margin: 5px 0 0; font-size: 13px; color: #cbd5e1; }
     .check {
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border-radius: 12px;
       font-size: 18px;
       flex-shrink: 0;
     }
-    .check.done { background: #22c55e; color: #06210f; border-color: #22c55e; }
-    .desc { color: #cbd5e1; font-size: 13px; margin: 6px 0 0; }
+    .check.done { background: #22c55e; color: #052e16; border-color: #4ade80; }
     .empty {
-      background: #12161c;
-      border: 1px dashed #374151;
+      background: #0d1526;
+      border: 1px dashed #334155;
       border-radius: 14px;
       padding: 28px;
       text-align: center;
-      color: #9ca3af;
+      color: #94a3b8;
     }
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(2, 6, 23, 0.78);
       display: none;
       align-items: center;
       justify-content: center;
@@ -114,373 +153,5 @@
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      background: #12161c;
-      border: 1px solid #374151;
-      border-radius: 16px;
-      max-width: 520px;
-      width: 100%;
-      padding: 18px;
-    }
-    .modal-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    .modal h2 { margin: 0; font-size: 17px; }
-    .tip {
-      margin-top: 12px;
-      background: #0b0d10;
-      border: 1px solid #252c36;
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 13px;
-      color: #86efac;
-    }
-    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
-    .btn-primary { background: #22c55e; color: #06210f; border-color: #22c55e; }
-    .toast {
-      position: fixed;
-      bottom: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #111827;
-      border: 1px solid #22c55e;
-      color: #86efac;
-      padding: 8px 16px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: bold;
-      display: none;
-      z-index: 50;
-    }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="wrap">
-      <div class="top">
-        <div>
-          <h1 id="gameTitle">GTA: San Andreas (Definitive)</h1>
-          <p class="sub" id="gameMeta">0 / 0 مكتمل — الحفظ تلقائي</p>
-        </div>
-        <div class="actions">
-          <span class="pill" id="missablePill">قابل للفقد: 0</span>
-          <span class="pill" id="estPill">الوقت: -</span>
-          <button id="resetBtn" class="btn-danger" type="button">تصفير اللعبة</button>
-        </div>
-      </div>
-      <div class="tabs" id="tabs"></div>
-    </div>
-  </header>
-
-  <main class="wrap">
-    <div class="filters">
-      <input id="searchInput" type="search" placeholder="ابحث باسم التروفي (عربي أو إنجليزي) أو الوصف..." />
-      <select id="typeFilter">
-        <option value="all">كل الأنواع</option>
-        <option value="platinum">بلاتينيوم</option>
-        <option value="gold">ذهبي</option>
-        <option value="silver">فضي</option>
-        <option value="bronze">برونزي</option>
-      </select>
-      <select id="statusFilter">
-        <option value="all">الكل</option>
-        <option value="missable">قابل للفقد فقط</option>
-        <option value="non-missable">غير قابل للفقد</option>
-        <option value="done">مكتمل</option>
-        <option value="todo">غير مكتمل</option>
-      </select>
-    </div>
-    <div id="list"></div>
-  </main>
-
-  <div class="modal-backdrop" id="modalBackdrop">
-    <div class="modal">
-      <div class="modal-top">
-        <div>
-          <div class="title-row" id="modalTags" style="margin-bottom:6px;"></div>
-          <h2 id="modalTitle"></h2>
-        </div>
-        <button id="closeModalBtn" type="button">إغلاق</button>
-      </div>
-      <p class="desc" id="modalDesc"></p>
-      <div class="tip" id="modalTip"></div>
-      <div class="modal-actions">
-        <button id="modalToggleBtn" class="btn-primary" type="button">تحديد كمكتمل</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="toast" id="toast"></div>
-
-  <script>
-    const SA_DATA = [
-      ['أمامك العمر كله', 'You have your whole life ahead of you', 'platinum', false, 'احصل على جميع تروفيات اللعبة.', 'يُفتح تلقائياً بعد إتمام بقية التروفيات.'],
-      ['البداية', 'Getting Started', 'bronze', false, 'أكمل مهمة Big Smoke.', 'مهمة افتتاحية في القصة.'],
-      ['نهاية الطريق - الجزء 1', 'The End of the Line - Part 1', 'silver', false, 'أكمل مهمة Green Sabre.', 'نقطة تحول رئيسية في القصة.'],
-      ['نهاية المطاف', 'End of the Line', 'gold', false, 'أكمل مهمة End of the Line.', 'جهّز درعاً وأسلحة ثقيلة قبل دخول المبنى.'],
-      ['حان وقت التصفية', 'Time to Kill', 'bronze', false, 'أكمل مهمة Big Smoke في لوس سانتوس.', 'استخدم التغطية أثناء المطاردة.'],
-      ['تمثيل الحي', 'Represent', 'bronze', false, 'أكمل مهمة Home Invasion.', 'تحرك بهدوء لتفادي إثارة الانتباه.'],
-      ['ما تحتاجه المدينة', 'What the City Needs', 'silver', false, 'سيطر على مناطق العصابات في لوس سانتوس.', 'ابدأ بالمناطق المتجاورة لتسهيل الحروب.'],
-      ['انتهت الدراسة', "School's Out", 'silver', false, 'أكمل مهمة Amphibious Assault.', 'ارفع سعة الرئة بالغطس قبل المهمة.'],
-      ['كعكة الطبقات', 'Yay Layer Cake', 'silver', false, 'أكمل مهمة Yay Ka-Boom-Boom.', 'انتبه للانفجارات واخرج في الوقت المناسب.'],
-      ['عصابة غروف للأبد', 'Grove 4 Life', 'gold', false, 'أكمل مهام لوس سانتوس الرئيسية.', 'احفظ اللعبة قبل كل سلسلة مهام.'],
-      ['منزل في التلال', 'A Home in the Hills', 'silver', false, 'أكمل مهمة Vertical Bird.', 'تدرّب على التحكم بالطائرة الحربية.'],
-      ['تنظيف الحي', 'Freshen up the Neighborhood', 'bronze', false, 'ارفع مستوى الاحترام للحد الأقصى.', 'أكمل المهام وارتدِ ملابس مناسبة.'],
-      ['المنقذ', 'Savior', 'bronze', true, 'أكمل المستوى 12 من مهمة المسعف.', 'يُفضّل إنهاؤه مبكراً في لوس سانتوس أو أنجيل باين.'],
-      ['ريمنغتون وكامبل وواتسون', 'Remington, Campbell, and Watson', 'bronze', false, 'أكمل مهمة 555 We Tip.', 'اركن السيارة بعناية دون خدوش.'],
-      ['الحازم', 'Assertive', 'bronze', true, 'أكمل المستوى 12 من مهمة الشرطة Vigilante.', 'استخدم دبابة أو مروحية لتسهيل المراحل العليا.'],
-      ['من زعيمك؟', "Who's Your Daddy?", 'silver', false, 'أكمل مهمة Saint Mark’s Bistro.', 'استخدم سلاحاً سريع الإطلاق في الممرات.'],
-      ['دراجة أو توقيف', 'Bike or Busted', 'bronze', false, 'أكمل مهمة Wu Zi Mu.', 'تجنب الاصطدام في المنعطفات الحادة.'],
-      ['لست لاعباً عادياً', 'Not a Player', 'bronze', false, 'اوصل علاقة صديقة إلى 100%.', 'اختر الأنشطة التي تفضلها الصديقة.'],
-      ['كشك الليمون', 'Lemonade Stand', 'silver', false, 'امتلك العقارات المتاحة.', 'اجمع المال من السباقات والاستثمارات.'],
-      ['حماس مشتعل', "Smokin' hot", 'bronze', false, 'أكمل مهمة Burning Desire.', 'استخدم طفاية الحريق لإنقاذ الجميع بسرعة.'],
-      ['مفتاح قلبها', 'Key to Her Heart', 'bronze', true, 'احصل على بطاقة الوصول من Millie.', 'لا تفسد العلاقة قبل أخذ بطاقة الكازينو.'],
-      ['تجهيز وإطلاق', 'Lock & Load', 'bronze', false, 'عدّل 10 سيارات في TransFender.', 'يمكن تنفيذها على مراحل.'],
-      ['ما يحدث في فيغاس...', 'What happens in Vegas...', 'gold', false, 'أكمل سرقة كازينو Caligula.', 'اتبع خطة السرقة بهدوء.'],
-      ['بكامل الأناقة', 'All dressed up', 'bronze', false, 'اجمع الملابس من المتاجر.', 'زر المتاجر في المدن الثلاث.'],
-      ['المهارة المطلوبة', 'The Right Stuff', 'silver', false, 'رتبة ذهبية في مدرسة الطيران.', 'استخدم الفرامل والانعطاف التدريجي.'],
-      ['قيادة نحو الدمار', 'Driven to Destruction', 'bronze', false, 'أكمل سباق التحمل.', 'حافظ على سلامة المركبة في اللفات الأخيرة.'],
-      ['تصويب دقيق', 'Zeroing in', 'silver', false, 'أكمل مهمة New Model Army.', 'أزِل العوائق قبل توجيه المروحية.'],
-      ['عائلة جواسيس', 'Spy Family', 'bronze', false, 'أكمل مهمة Jizzy.', 'احمل سلاحاً بعيد المدى للمطاردة.'],
-      ['متسابق سان فييرو', 'San Fierro Racer', 'bronze', false, 'فز بسباقات سان فييرو.', 'عدّل السيارة في TransFender قبل السباق.'],
-      ['أسطورة الشوارع', 'LP 1893', 'silver', false, 'أكمل التحديات الفرعية.', 'تدرّب على مسارات القفز.'],
-      ['تم القبض عليك', 'Busted', 'bronze', false, 'تعرّض للاعتقال 50 مرة.', 'يمكن إتمامها بسرعة عند الشرطة.'],
-      ['انتهى أمرك', 'Wasted', 'bronze', false, 'مُت 50 مرة.', 'تُحسب تلقائياً أثناء اللعب.'],
-      ['سيزار فيالباندو', 'Cesar Vialpando', 'bronze', false, 'أكمل مهمة Cesar Vialpando.', 'اضغط الأزرار في توقيت الدائرة.'],
-      ['نبع غوسن', "Gossen's Creek", 'silver', false, 'اجمع الحدوات والمحار.', 'استخدم خريطة تفاعلية لعدم تفويت أي عنصر.'],
-      ['إكمال 100%', '100% Complete', 'gold', false, 'أكمل اللعبة بنسبة 100%.', 'يشمل المهام، المناطق، المدارس، والأنشطة الجانبية.']
-    ];
-
-    function makeTrophies(prefix, rows) {
-      return rows.map((item, i) => ({
-        id: `${prefix}_${i + 1}`,
-        ar: item[0],
-        en: item[1],
-        type: item[2],
-        missable: item[3],
-        desc: item[4],
-        tip: item[5]
-      }));
-    }
-
-    const GAMES = [
-      {
-        id: 'sa',
-        name: 'GTA: San Andreas (Definitive)',
-        est: '30–45 ساعة',
-        trophies: makeTrophies('sa', SA_DATA)
-      },
-      {
-        id: 'iii',
-        name: 'GTA III (Definitive)',
-        est: '25–35 ساعة',
-        trophies: makeTrophies('iii', [
-          ['هل هذا كل ما لديك؟', "Is That All You've Got?", 'platinum', false, 'احصل على جميع تروفيات GTA III.', 'يُفتح بعد إتمام البقية.'],
-          ['بفارق شاسع', 'By a Mile', 'silver', false, 'أكمل مهمة Turismo.', 'استخدم سيارة سريعة وراقب الخريطة.'],
-          ['جولة في الحديقة', 'A Ride in the Park', 'bronze', true, 'أكمل مهمة المسعف مبكراً.', 'أنهِها في بورتلاند قبل تصاعد العداوات.'],
-          ['النظافة من الإيمان', 'Mob Boss', 'gold', false, 'أكمل القصة الرئيسية.', 'احفظ في عدة خانات.']
-        ])
-      },
-      {
-        id: 'vc',
-        name: 'GTA: Vice City (Definitive)',
-        est: '25–35 ساعة',
-        trophies: makeTrophies('vc', [
-          ['ملك المدينة', 'Kingpin', 'platinum', false, 'احصل على جميع تروفيات Vice City.', 'يُفتح بعد إتمام البقية.'],
-          ['خذ الكانولي', 'Take the Cannoli', 'gold', false, 'اصل إلى رتبة Godfather.', 'ارفع الإجرام والدقة معاً.'],
-          ['إمبراطورية العقارات', 'Property Tycoon', 'silver', false, 'اشترِ جميع العقارات المتاحة.', 'اجمع المال من المهام والأنشطة.']
-        ])
-      },
-      {
-        id: 'iv',
-        name: 'GTA IV',
-        est: '60–80 ساعة',
-        trophies: makeTrophies('iv', [
-          ['السيطرة على ليبرتي', 'Taking A Liberty', 'platinum', false, 'احصل على جميع تروفيات GTA IV.', 'خطط لمهام الأصدقاء مبكراً.'],
-          ['مفتاح المدينة', 'Key to the City', 'gold', false, 'أكمل اللعبة بنسبة 100%.', 'لا تنسَ الحمامات والسباقات.'],
-          ['أصدقاء للأبد', 'Liberty City Minute', 'silver', false, 'أنهِ القصة في أقل من 30 ساعة.', 'تخطّ المشاهد الجانبية عند الإعادة.']
-        ])
-      },
-      {
-        id: 'v',
-        name: 'GTA V',
-        est: '100+ ساعة',
-        trophies: makeTrophies('v', [
-          ['مجرم محترف', 'Career Criminal', 'gold', false, 'احصل على نسبة 100% في القصة.', 'يشمل الغرباء والأنشطة الجانبية.'],
-          ['عقل مدبر', 'Masterminds', 'gold', false, 'أكمل تحديات السرقات الكبرى.', 'نسّق مع الفريق قبل البدء.'],
-          ['منطقة الأمان', 'Solid Gold, Baby!', 'silver', false, 'احصل على 70 ميدالية ذهبية في المهام.', 'أعد المهام السهلة لرفع العدد.']
-        ])
-      },
-      {
-        id: 'vi',
-        name: 'GTA VI',
-        est: 'غير محدد',
-        trophies: makeTrophies('vi', [
-          ['عودة فايس', 'Vice Returns', 'bronze', false, 'تروفي تمهيدي لحفظ ملاحظاتك.', 'جرّب التعليم والحفظ حتى صدور القائمة الرسمية.']
-        ])
-      }
-    ];
-
-    const mem = {};
-    const STORAGE_KEY = 'gta_trophies_all_games_v1';
-
-    function loadAllProgress() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return JSON.parse(raw);
-      } catch (_) {}
-      return mem.data ? JSON.parse(mem.data) : {};
-    }
-
-    function saveAllProgress(obj) {
-      const raw = JSON.stringify(obj);
-      mem.data = raw;
-      try { localStorage.setItem(STORAGE_KEY, raw); } catch (_) {}
-    }
-
-    const progress = loadAllProgress();
-    let currentGameId = 'sa';
-    let activeModalTrophy = null;
-
-    const TYPE_AR = { platinum: 'بلاتينيوم', gold: 'ذهبي', silver: 'فضي', bronze: 'برونزي' };
-
-    function toast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.style.display = 'block';
-      clearTimeout(toast._t);
-      toast._t = setTimeout(() => { el.style.display = 'none'; }, 1600);
-    }
-
-    function getDoneList(gameId) {
-      return Array.isArray(progress[gameId]) ? progress[gameId] : [];
-    }
-
-    function toggleDone(gameId, trophyId) {
-      const arr = new Set(getDoneList(gameId));
-      if (arr.has(trophyId)) {
-        arr.delete(trophyId);
-        toast('تمت إزالة الإنجاز');
-      } else {
-        arr.add(trophyId);
-        toast('تم الحفظ');
-      }
-      progress[gameId] = Array.from(arr);
-      saveAllProgress(progress);
-      render();
-      if (activeModalTrophy && activeModalTrophy.id === trophyId) {
-        openModal(activeModalTrophy);
-      }
-    }
-
-    function openModal(t) {
-      activeModalTrophy = t;
-      const done = new Set(getDoneList(currentGameId)).has(t.id);
-      document.getElementById('modalTags').innerHTML = `
-        <span class="tag ${t.type}">${TYPE_AR[t.type] || t.type}</span>
-        ${t.missable ? '<span class="tag missable">قابل للفقد</span>' : '<span class="tag">غير قابل للفقد</span>'}
-      `;
-      document.getElementById('modalTitle').textContent = `${t.ar} (${t.en})`;
-      document.getElementById('modalDesc').textContent = t.desc;
-      document.getElementById('modalTip').textContent = `نصيحة: ${t.tip}`;
-      document.getElementById('modalToggleBtn').textContent = done ? 'إلغاء الإنجاز' : 'تحديد كمكتمل';
-      document.getElementById('modalBackdrop').classList.add('open');
-    }
-
-    function closeModal() {
-      activeModalTrophy = null;
-      document.getElementById('modalBackdrop').classList.remove('open');
-    }
-
-    function render() {
-      const game = GAMES.find(g => g.id === currentGameId) || GAMES[0];
-      const doneSet = new Set(getDoneList(game.id));
-      const missableCount = game.trophies.filter(t => t.missable).length;
-      const doneCount = game.trophies.filter(t => doneSet.has(t.id)).length;
-      const pct = game.trophies.length ? Math.round((doneCount / game.trophies.length) * 100) : 0;
-
-      document.getElementById('gameTitle').textContent = game.name;
-      document.getElementById('gameMeta').textContent = `${doneCount} / ${game.trophies.length} مكتمل (${pct}%) — الحفظ تلقائي`;
-      document.getElementById('missablePill').textContent = `قابل للفقد: ${missableCount}`;
-      document.getElementById('estPill').textContent = `الوقت: ${game.est}`;
-
-      const tabsEl = document.getElementById('tabs');
-      tabsEl.innerHTML = '';
-      GAMES.forEach(g => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'tab' + (g.id === game.id ? ' active' : '');
-        b.textContent = g.name;
-        b.onclick = () => { currentGameId = g.id; render(); };
-        tabsEl.appendChild(b);
-      });
-
-      const q = document.getElementById('searchInput').value.trim().toLowerCase();
-      const typeVal = document.getElementById('typeFilter').value;
-      const statusVal = document.getElementById('statusFilter').value;
-
-      const filtered = game.trophies.filter(t => {
-        const isDone = doneSet.has(t.id);
-        if (typeVal !== 'all' && t.type !== typeVal) return false;
-        if (statusVal === 'missable' && !t.missable) return false;
-        if (statusVal === 'non-missable' && t.missable) return false;
-        if (statusVal === 'done' && !isDone) return false;
-        if (statusVal === 'todo' && isDone) return false;
-        if (q && !`${t.ar} ${t.en} ${t.desc} ${t.tip}`.toLowerCase().includes(q)) return false;
-        return true;
-      });
-
-      const listEl = document.getElementById('list');
-      listEl.innerHTML = '';
-
-      if (!filtered.length) {
-        listEl.innerHTML = '<div class="empty">لا توجد تروفيات مطابقة للبحث أو الفلتر.</div>';
-        return;
-      }
-
-      filtered.forEach(t => {
-        const isDone = doneSet.has(t.id);
-        const card = document.createElement('div');
-        card.className = 'card' + (isDone ? ' done' : '');
-
-        const info = document.createElement('div');
-        info.className = 'info';
-        info.innerHTML = `
-          <div class="title-row">
-            <strong>${t.ar}</strong>
-            <span style="color:#9ca3af;font-size:12px;">(${t.en})</span>
-            <span class="tag ${t.type}">${TYPE_AR[t.type] || t.type}</span>
-            ${t.missable ? '<span class="tag missable">قابل للفقد</span>' : '<span class="tag">غير قابل للفقد</span>'}
-          </div>
-          <p class="desc">${t.desc}</p>
-        `;
-        info.onclick = () => openModal(t);
-
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'check' + (isDone ? ' done' : '');
-        btn.textContent = '✓';
-        btn.onclick = () => toggleDone(game.id, t.id);
-
-        card.appendChild(info);
-        card.appendChild(btn);
-        listEl.appendChild(card);
-      });
-    }
-
-    document.getElementById('searchInput').oninput = render;
-    document.getElementById('typeFilter').onchange = render;
-    document.getElementById('statusFilter').onchange = render;
-    document.getElementById('closeModalBtn').onclick = closeModal;
-    document.getElementById('modalBackdrop').onclick = e => { if (e.target.id === 'modalBackdrop') closeModal(); };
-    document.getElementById('modalToggleBtn').onclick = () => {
-      if (activeModalTrophy) toggleDone(currentGameId, activeModalTrophy.id);
-    };
-    document.getElementById('resetBtn').onclick = () => {
-      progress[currentGameId] = [];
-      saveAllProgress(progress);
-      toast('تم التصفير');
-      render();
-    };
-
-    render();
-  </script>
-</body>
-</html>
+      background: #0d1526;
+      border:
