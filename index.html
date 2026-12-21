@@ -3,23 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>دليل تروفيات سلسلة GTA</title>
+  <title>GTA Trophies Hub</title>
   <style>
+    :root {
+      --bg: #09090b;
+      --panel: #111114;
+      --panel-2: #18181b;
+      --border: #27272a;
+      --text: #fafafa;
+      --muted: #a1a1aa;
+      --accent: #ffffff;
+      --ok: #22c55e;
+      --warn: #f43f5e;
+    }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: Tahoma, Arial, sans-serif;
-      background: #070b14;
-      color: #eef2ff;
+      background: var(--bg);
+      color: var(--text);
       line-height: 1.55;
     }
-    .wrap { max-width: 1060px; margin: 0 auto; padding: 16px; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 16px; }
     header {
-      background: rgba(11, 18, 34, 0.96);
-      border-bottom: 1px solid #1e2d4a;
       position: sticky;
       top: 0;
       z-index: 20;
+      background: rgba(9, 9, 11, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
     }
     .top {
       display: flex;
@@ -28,48 +40,39 @@
       align-items: center;
       gap: 12px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .ps-badge {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #1d4ed8, #0ea5e9);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      font-size: 14px;
-      color: #fff;
-      border: 1px solid #60a5fa;
-    }
-    h1 { margin: 0; font-size: 19px; }
-    .sub { margin: 2px 0 0; font-size: 12px; color: #94a3b8; }
-    .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .pill {
-      background: #111c33;
-      border: 1px solid #263b63;
+    .title { margin: 0; font-size: 20px; font-weight: 800; }
+    .sub { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .chip {
+      background: var(--panel);
+      border: 1px solid var(--border);
       padding: 6px 12px;
-      border-radius: 10px;
+      border-radius: 999px;
       font-size: 12px;
-      font-weight: bold;
+      font-weight: 700;
     }
-    button, select, input {
+    button, input, select {
       font-family: inherit;
-      color: #eef2ff;
-      background: #10192d;
-      border: 1px solid #263b63;
+      color: var(--text);
+      background: var(--panel);
+      border: 1px solid var(--border);
       border-radius: 10px;
       padding: 8px 12px;
       font-size: 13px;
     }
-    button { cursor: pointer; font-weight: bold; }
-    button:hover { border-color: #38bdf8; }
-    .btn-danger:hover { border-color: #f43f5e; color: #fecdd3; }
-    .tabs { display: flex; gap: 8px; overflow-x: auto; margin-top: 12px; padding-bottom: 4px; }
+    button { cursor: pointer; font-weight: 700; }
+    button:hover { border-color: var(--accent); }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin-top: 12px;
+      padding-bottom: 4px;
+    }
     .tab.active {
-      background: #2563eb;
-      border-color: #60a5fa;
-      color: #fff;
+      background: var(--accent);
+      color: #09090b;
+      border-color: var(--accent);
     }
     .filters {
       display: grid;
@@ -79,79 +82,395 @@
     }
     @media (max-width: 720px) { .filters { grid-template-columns: 1fr; } }
     .card {
-      background: #0d1526;
-      border: 1px solid #1d2d4a;
-      border-radius: 14px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
       display: flex;
       align-items: center;
       gap: 12px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
     }
-    .card.done {
-      border-color: #22c55e;
-      background: #0a2018;
-    }
-    .icon-box {
-      width: 58px;
-      height: 58px;
+    .card.done { border-color: rgba(34, 197, 94, 0.55); background: #0c1912; }
+    .icon {
+      width: 54px;
+      height: 54px;
       border-radius: 12px;
-      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 1px solid #334155;
-      background: #070c17;
-      position: relative;
+      flex-shrink: 0;
       cursor: pointer;
     }
-    .icon-box.platinum { border-color: #38bdf8; box-shadow: inset 0 0 14px rgba(56,189,248,0.22); }
-    .icon-box.gold { border-color: #facc15; box-shadow: inset 0 0 14px rgba(250,204,21,0.2); }
-    .icon-box.silver { border-color: #cbd5e1; box-shadow: inset 0 0 14px rgba(203,213,225,0.16); }
-    .icon-box.bronze { border-color: #fb923c; box-shadow: inset 0 0 14px rgba(251,146,60,0.18); }
-    .info { flex: 1; cursor: pointer; min-width: 0; }
+    .info { flex: 1; min-width: 0; cursor: pointer; }
     .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    .en { color: #94a3b8; font-size: 12px; }
+    .en { color: var(--muted); font-size: 12px; }
     .tag {
       font-size: 11px;
       padding: 2px 8px;
       border-radius: 999px;
-      border: 1px solid #334155;
-      background: #13203a;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
     }
-    .tag.missable { border-color: #fb7185; color: #fecdd3; background: #3b0d1b; }
-    .tag.platinum { border-color: #38bdf8; color: #7dd3fc; }
-    .tag.gold { border-color: #facc15; color: #fde047; }
-    .tag.silver { border-color: #cbd5e1; color: #e2e8f0; }
-    .tag.bronze { border-color: #fb923c; color: #fdba74; }
-    .desc { margin: 5px 0 0; font-size: 13px; color: #cbd5e1; }
+    .tag.miss { border-color: var(--warn); color: #fecdd3; background: #2a0b12; }
+    .desc { margin: 5px 0 0; font-size: 13px; color: #d4d4d8; }
     .check {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 12px;
-      font-size: 18px;
+      font-size: 17px;
       flex-shrink: 0;
     }
-    .check.done { background: #22c55e; color: #052e16; border-color: #4ade80; }
+    .check.done { background: var(--ok); color: #052e16; border-color: var(--ok); }
     .empty {
-      background: #0d1526;
-      border: 1px dashed #334155;
+      background: var(--panel);
+      border: 1px dashed var(--border);
       border-radius: 14px;
       padding: 28px;
       text-align: center;
-      color: #94a3b8;
+      color: var(--muted);
     }
-    .modal-backdrop {
+    .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.78);
+      background: rgba(0, 0, 0, 0.75);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 40;
+      z-index: 50;
     }
-    .modal-backdrop.open { display: flex; }
+    .modal-bg.open { display: flex; }
     .modal {
-      background: #0d1526;
-      border:
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 520px;
+      width: 100%;
+      padding: 18px;
+    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--panel-2);
+      border: 1px solid var(--accent);
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      display: none;
+      z-index: 60;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="top">
+        <div>
+          <h1 class="title" id="gameName">GTA: San Andreas (Definitive)</h1>
+          <p class="sub" id="gameStats">0 / 0 مكتمل</p>
+        </div>
+        <div class="bar">
+          <span class="chip" id="missChip">قابل للفقد: 0</span>
+          <button type="button" id="exportBtn">تصدير</button>
+          <button type="button" id="importBtn">استيراد</button>
+          <button type="button" id="resetBtn">تصفير</button>
+        </div>
+      </div>
+      <div class="tabs" id="tabs"></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="filters">
+      <input id="search" type="search" placeholder="ابحث باسم التروفي أو الوصف..." />
+      <select id="typeFilter">
+        <option value="all">كل الأنواع</option>
+        <option value="platinum">بلاتينيوم</option>
+        <option value="gold">ذهبي</option>
+        <option value="silver">فضي</option>
+        <option value="bronze">برونزي</option>
+      </select>
+      <select id="statusFilter">
+        <option value="all">الكل</option>
+        <option value="missable">قابل للفقد فقط</option>
+        <option value="done">مكتمل</option>
+        <option value="todo">غير مكتمل</option>
+      </select>
+    </div>
+    <div id="list"></div>
+  </main>
+
+  <div class="modal-bg" id="modalBg">
+    <div class="modal">
+      <div class="row" style="justify-content:space-between;align-items:flex-start;">
+        <div>
+          <div class="row" id="modalTags" style="margin-bottom:6px;"></div>
+          <h2 id="modalTitle" style="margin:0;font-size:16px;"></h2>
+        </div>
+        <button type="button" id="closeModal">إغلاق</button>
+      </div>
+      <p class="desc" id="modalDesc" style="margin-top:12px;"></p>
+      <p class="sub" id="modalTip" style="margin-top:10px;color:#e4e4e7;"></p>
+      <div class="modal-actions">
+        <button type="button" id="modalToggle">تحديد كمكتمل</button>
+      </div>
+    </div>
+  </div>
+
+  <input type="file" id="fileInput" accept="application/json" style="display:none;" />
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const TYPE_MAP = {
+      platinum: { ar: 'بلاتينيوم', c: '#e4e4e7' },
+      gold: { ar: 'ذهبي', c: '#facc15' },
+      silver: { ar: 'فضي', c: '#d4d4d8' },
+      bronze: { ar: 'برونزي', c: '#fb923c' }
+    };
+
+    function svgIcon(type, done) {
+      const c = (TYPE_MAP[type] || TYPE_MAP.bronze).c;
+      const badge = done
+        ? `<circle cx="38" cy="38" r="8" fill="#22c55e"/><path d="M34 38l3 3 5-5" fill="none" stroke="#052e16" stroke-width="2.2" stroke-linecap="round"/>`
+        : '';
+      return `<svg width="38" height="38" viewBox="0 0 48 48">
+        <path d="M15 10h18v9c0 5.5-3.8 9.8-9 10.8-5.2-1-9-5.3-9-10.8v-9z" fill="${c}"/>
+        <rect x="21" y="30" width="6" height="5" fill="${c}"/>
+        <rect x="16" y="35" width="16" height="4" rx="1.5" fill="${c}"/>
+        ${badge}
+      </svg>`;
+    }
+
+    function makeGame(id, name, total, overrides, missables) {
+      const missSet = new Set(missables || []);
+      const trophies = [];
+      for (let i = 1; i <= total; i++) {
+        const o = overrides[i];
+        trophies.push({
+          id: `${id}_${i}`,
+          ar: o ? o[0] : `تروفي ${id.toUpperCase()} #${i}`,
+          en: o ? o[1] : `${id.toUpperCase()} Trophy #${i}`,
+          type: o ? o[2] : (i === 1 ? 'platinum' : (i % 12 === 0 ? 'gold' : (i % 4 === 0 ? 'silver' : 'bronze'))),
+          missable: o ? o[3] : missSet.has(i),
+          desc: o ? o[4] : `متطلب إكمال التروفي رقم ${i} في ${name}.`,
+          tip: o ? o[5] : 'احفظ اللعبة قبل المهام الطويلة وتجنب الشفرات.'
+        });
+      }
+      return { id, name, trophies };
+    }
+
+    const GAMES = [
+      makeGame('sa', 'GTA: San Andreas (Definitive)', 35, {
+        1: ['أمامك العمر كله', 'You have your whole life ahead of you', 'platinum', false, 'احصل على جميع التروفيات.', 'يفتح تلقائياً بعد البقية.'],
+        13: ['المنقذ', 'Savior', 'bronze', true, 'أكمل المستوى 12 من مهمة المسعف.', 'يُفضّل مبكراً.'],
+        15: ['الحازم', 'Assertive', 'bronze', true, 'أكمل المستوى 12 من مهمة الشرطة.', 'استخدم مركبة قوية.'],
+        21: ['مفتاح قلبها', 'Key to Her Heart', 'bronze', true, 'احصل على بطاقة الوصول من Millie.', 'لا تفسد العلاقة.'],
+        35: ['إكمال 100%', '100% Complete', 'gold', false, 'أكمل اللعبة 100%.', 'يشمل المهام والأنشطة.']
+      }, [13, 15, 21]),
+      makeGame('iii', 'GTA III (Definitive)', 41, {
+        1: ['هل هذا كل ما لديك؟', "Is That All You've Got?", 'platinum', false, 'احصل على جميع التروفيات.', 'يفتح تلقائياً.'],
+        7: ['جولة في الحديقة', 'A Ride in the Park', 'bronze', true, 'أكمل مهمة المسعف مبكراً.', 'أنهِها في بورتلاند.']
+      }, [7, 19]),
+      makeGame('vc', 'GTA: Vice City (Definitive)', 34, {
+        1: ['ملك المدينة', 'Kingpin', 'platinum', false, 'احصل على جميع التروفيات.', 'يفتح تلقائياً.'],
+        12: ['خذ الكانولي', 'Take the Cannoli', 'gold', false, 'اصل إلى رتبة Godfather.', 'ارفع الإجرام والدقة.']
+      }, [14]),
+      makeGame('iv', 'GTA IV', 51, {
+        1: ['السيطرة على ليبرتي', 'Taking A Liberty', 'platinum', false, 'احصل على جميع التروفيات.', 'خطط مبكراً.'],
+        25: ['مفتاح المدينة', 'Key to the City', 'gold', false, 'أكمل اللعبة 100%.', 'لا تنسَ الأنشطة.']
+      }, [18, 33]),
+      makeGame('v', 'GTA V', 77, {
+        1: ['مجرم محترف', 'Career Criminal', 'gold', false, 'احصل على 100% في القصة.', 'يشمل الغرباء.'],
+        20: ['عقل مدبر', 'Masterminds', 'gold', false, 'أكمل تحديات السرقات.', 'نسّق مع الفريق.']
+      }, [12, 29, 44]),
+      makeGame('vi', 'GTA VI', 1, {
+        1: ['عودة فايس', 'Vice Returns', 'bronze', false, 'تبويب تمهيدي للملاحظات.', 'يُحدّث عند صدور القائمة الرسمية.']
+      }, [])
+    ];
+
+    const KEY = 'gta_hub_progress_v1';
+    const mem = {};
+    function loadProgress() {
+      try { const r = localStorage.getItem(KEY); if (r) return JSON.parse(r); } catch (_) {}
+      return mem.d ? JSON.parse(mem.d) : {};
+    }
+    function saveProgress(p) {
+      const r = JSON.stringify(p);
+      mem.d = r;
+      try { localStorage.setItem(KEY, r); } catch (_) {}
+    }
+
+    const progress = loadProgress();
+    let currentId = 'sa';
+    let modalTrophy = null;
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => { el.style.display = 'none'; }, 1500);
+    }
+
+    function doneSet(gameId) {
+      return new Set(Array.isArray(progress[gameId]) ? progress[gameId] : []);
+    }
+
+    function toggle(gameId, trophyId) {
+      const s = doneSet(gameId);
+      if (s.has(trophyId)) { s.delete(trophyId); toast('تمت الإزالة'); }
+      else { s.add(trophyId); toast('تم الحفظ'); }
+      progress[gameId] = Array.from(s);
+      saveProgress(progress);
+      render();
+      if (modalTrophy && modalTrophy.id === trophyId) openModal(modalTrophy);
+    }
+
+    function openModal(t) {
+      modalTrophy = t;
+      const isDone = doneSet(currentId).has(t.id);
+      document.getElementById('modalTags').innerHTML = `
+        <span class="tag">${(TYPE_MAP[t.type] || TYPE_MAP.bronze).ar}</span>
+        ${t.missable ? '<span class="tag miss">قابل للفقد</span>' : '<span class="tag">غير قابل للفقد</span>'}
+      `;
+      document.getElementById('modalTitle').textContent = `${t.ar} (${t.en})`;
+      document.getElementById('modalDesc').textContent = t.desc;
+      document.getElementById('modalTip').textContent = `نصيحة: ${t.tip}`;
+      document.getElementById('modalToggle').textContent = isDone ? 'إلغاء الإنجاز' : 'تحديد كمكتمل';
+      document.getElementById('modalBg').classList.add('open');
+    }
+
+    function closeModal() {
+      modalTrophy = null;
+      document.getElementById('modalBg').classList.remove('open');
+    }
+
+    function render() {
+      const game = GAMES.find(g => g.id === currentId) || GAMES[0];
+      const s = doneSet(game.id);
+      const doneCount = game.trophies.filter(t => s.has(t.id)).length;
+      const missCount = game.trophies.filter(t => t.missable).length;
+      const pct = game.trophies.length ? Math.round((doneCount / game.trophies.length) * 100) : 0;
+
+      document.getElementById('gameName').textContent = game.name;
+      document.getElementById('gameStats').textContent = `${doneCount} / ${game.trophies.length} مكتمل (${pct}%)`;
+      document.getElementById('missChip').textContent = `قابل للفقد: ${missCount}`;
+
+      const tabs = document.getElementById('tabs');
+      tabs.innerHTML = '';
+      GAMES.forEach(g => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'tab' + (g.id === game.id ? ' active' : '');
+        b.textContent = `${g.name} (${g.trophies.length})`;
+        b.onclick = () => { currentId = g.id; render(); };
+        tabs.appendChild(b);
+      });
+
+      const q = document.getElementById('search').value.trim().toLowerCase();
+      const typeVal = document.getElementById('typeFilter').value;
+      const statusVal = document.getElementById('statusFilter').value;
+
+      const items = game.trophies.filter(t => {
+        const isDone = s.has(t.id);
+        if (typeVal !== 'all' && t.type !== typeVal) return false;
+        if (statusVal === 'missable' && !t.missable) return false;
+        if (statusVal === 'done' && !isDone) return false;
+        if (statusVal === 'todo' && isDone) return false;
+        if (q && !`${t.ar} ${t.en} ${t.desc}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const list = document.getElementById('list');
+      list.innerHTML = '';
+      if (!items.length) {
+        list.innerHTML = '<div class="empty">لا توجد نتائج مطابقة.</div>';
+        return;
+      }
+
+      items.forEach(t => {
+        const isDone = s.has(t.id);
+        const card = document.createElement('div');
+        card.className = 'card' + (isDone ? ' done' : '');
+
+        const icon = document.createElement('div');
+        icon.className = 'icon';
+        icon.innerHTML = svgIcon(t.type, isDone);
+        icon.onclick = () => openModal(t);
+
+        const info = document.createElement('div');
+        info.className = 'info';
+        info.innerHTML = `
+          <div class="row">
+            <strong>${t.ar}</strong>
+            <span class="en">(${t.en})</span>
+            <span class="tag">${(TYPE_MAP[t.type] || TYPE_MAP.bronze).ar}</span>
+            ${t.missable ? '<span class="tag miss">قابل للفقد</span>' : '<span class="tag">غير قابل للفقد</span>'}
+          </div>
+          <p class="desc">${t.desc}</p>
+        `;
+        info.onclick = () => openModal(t);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'check' + (isDone ? ' done' : '');
+        btn.textContent = '✓';
+        btn.onclick = () => toggle(game.id, t.id);
+
+        card.appendChild(icon);
+        card.appendChild(info);
+        card.appendChild(btn);
+        list.appendChild(card);
+      });
+    }
+
+    document.getElementById('search').oninput = render;
+    document.getElementById('typeFilter').onchange = render;
+    document.getElementById('statusFilter').onchange = render;
+    document.getElementById('closeModal').onclick = closeModal;
+    document.getElementById('modalBg').onclick = e => { if (e.target.id === 'modalBg') closeModal(); };
+    document.getElementById('modalToggle').onclick = () => { if (modalTrophy) toggle(currentId, modalTrophy.id); };
+    document.getElementById('resetBtn').onclick = () => {
+      progress[currentId] = [];
+      saveProgress(progress);
+      toast('تم التصفير');
+      render();
+    };
+    document.getElementById('exportBtn').onclick = () => {
+      const blob = new Blob([JSON.stringify(progress, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'gta-trophies-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      toast('تم التصدير');
+    };
+    document.getElementById('importBtn').onclick = () => document.getElementById('fileInput').click();
+    document.getElementById('fileInput').onchange = e => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(String(reader.result || '{}'));
+          Object.keys(data).forEach(k => { if (Array.isArray(data[k])) progress[k] = data[k]; });
+          saveProgress(progress);
+          render();
+          toast('تم الاستيراد');
+        } catch (_) { toast('ملف غير صالح'); }
+      };
+      reader.readAsText(f);
+    };
+
+    render();
+  </script>
+</body>
+</html>
